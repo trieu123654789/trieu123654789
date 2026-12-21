@@ -122,7 +122,7 @@
   <path d="M 16 7 L 7 7 L 7 16" fill="none" stroke="#00F0FF" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
   <path d="M 614 399 L 623 399 L 623 390" fill="none" stroke="#FF1E46" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
   <rect class="cyber-led" x="608" y="15" width="5" height="5" rx="1.5" fill="#00F0FF"/>
-  <text x="598" y="20" text-anchor="end" font-size="10" font-weight="400" letter-spacing="1.2" fill="#9A8B9A" opacity="0.75">DATA::SAMPLE</text>
+  <text x="598" y="20" text-anchor="end" font-size="10" font-weight="400" letter-spacing="1.2" fill="#9A8B9A" opacity="0.75">LANG::100%</text>
   
     <text class="cyber-cmd" x="32" y="50" font-size="24" font-weight="700" fill="#F8F4F8">$ cloc --languages</text>
     
