@@ -1,5 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="80" viewBox="0 0 1280 80" role="img" aria-label="Projects">
   <title>Projects</title>
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="1.5" y="1.5" width="1277" height="77" rx="18"/>
+    </clipPath>
+    <pattern id="cyberGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#00F0FF" stroke-opacity="0.045" stroke-width="0.7"/>
+      <circle cx="0" cy="0" r="0.8" fill="#FF1E46" fill-opacity="0.12"/>
+    </pattern>
+    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="ambientGlow" cx="15%" cy="10%" r="85%">
+      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.10"/>
+      <stop offset="55%" stop-color="#09080E" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.07"/>
+    </radialGradient>
+    <linearGradient id="cyberBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.9"/>
+      <stop offset="48%" stop-color="#331624" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#00F0FF" stop-opacity="0.14"/>
+      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FF1E46" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="railPulseL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FF1E46" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="railPulseR" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FF5E8E" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
   <style>
     
 @font-face {
@@ -15,28 +64,110 @@
   src: url('data:font/woff2;base64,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') format('woff2');
 }
     svg, text { font-family: 'JetBrains Mono', monospace; }
-    .card-bg { fill: #140A0B; stroke: #2E1A1C; stroke-width: 1.5; }
+    .card-bg { fill: #09080E; stroke: url(#cyberBorder); stroke-width: 1.6; }
+    .cyber-border-flash {
+      fill: none;
+      stroke: #FF5E8E;
+      stroke-width: 1.8;
+      opacity: 0;
+      animation: borderFlicker 7.2s linear infinite;
+      animation-delay: 2.10s;
+    }
+    @keyframes borderFlicker {
+      0%, 19%, 21.2%, 22.8%, 24%, 68%, 69.4%, 71%, 100% { opacity: 0.06; }
+      20% { opacity: 0.95; }
+      22% { opacity: 0.18; }
+      23.4% { opacity: 0.85; }
+      68.7% { opacity: 0.9; }
+      70.2% { opacity: 0.22; }
+    }
+    .cyber-cmd {
+      filter: url(#neonGlow);
+      animation: neonSignFlicker 6.5s linear infinite;
+      animation-delay: 2.10s;
+    }
+    @keyframes neonSignFlicker {
+      0%, 34%, 36%, 37.2%, 38.4%, 78%, 79.2%, 80.4%, 100% { opacity: 1; }
+      34.8% { opacity: 0.25; }
+      36.6% { opacity: 0.45; }
+      37.8% { opacity: 1; }
+      78.6% { opacity: 0.2; }
+      79.8% { opacity: 0.95; }
+    }
+    .cyber-led {
+      animation: ledBlink 2.2s steps(2, end) infinite;
+      animation-delay: 2.10s;
+    }
+    @keyframes ledBlink {
+      0%, 45% { opacity: 1; }
+      50%, 62% { opacity: 0.16; }
+      68%, 100% { opacity: 0.92; }
+    }
+    .cyber-scan {
+      animation: scanSweep 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      animation-delay: 2.10s;
+    }
+    @keyframes scanSweep {
+      0%   { transform: translateY(-56px); opacity: 0; }
+      8%   { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(108px); opacity: 0; }
+    }
+    .rail-flow-l {
+      animation: railDrop 3.6s linear infinite;
+      animation-delay: 2.10s;
+    }
+    .rail-flow-r {
+      animation: railDrop 4.2s linear infinite;
+      animation-delay: 3.20s;
+    }
+    @keyframes railDrop {
+      0%   { transform: translateY(-34px); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { transform: translateY(90px); opacity: 0; }
+    }
+    .cursor-blink {
+      animation: curBlink 1.1s steps(2, end) infinite;
+    }
+    @keyframes curBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
     
     .sq {
       transform-box: fill-box;
       transform-origin: center;
-      animation: sqPop 10s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: eqWave 3.6s ease-in-out infinite;
     }
-    @keyframes sqPop {
-      0%   { opacity: 0; transform: scale(0.25); }
-      7%   { opacity: 1; transform: scale(1); }
-      84%  { opacity: 1; transform: scale(1); }
-      91%  { opacity: 0; transform: scale(0.25); }
-      100% { opacity: 0; transform: scale(0.25); }
+    @keyframes eqWave {
+      0%, 100% { opacity: 0.35; transform: scale(0.8); }
+      25%      { opacity: 1; transform: scale(1.15); }
+      55%      { opacity: 0.7; transform: scale(0.95); }
     }
   
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
+      .cyber-scan, .cyber-border-flash, .rail-flow-l, .rail-flow-r { opacity: 0 !important; }
     }
   </style>
-  <rect class="card-bg" x="0.75" y="0.75" width="1278.5" height="78.5" rx="18"/>
+  <rect class="card-bg" x="0.8" y="0.8" width="1278.4" height="78.4" rx="18"/>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1280" height="80" fill="url(#cyberGrid)"/>
+    <rect x="0" y="0" width="1280" height="80" fill="url(#ambientGlow)"/>
+    <rect class="cyber-scan" x="0" y="0" width="1280" height="48" fill="url(#scanGrad)"/>
+    <rect class="rail-flow-l" x="1.5" y="0" width="2.4" height="24" rx="1.2" fill="url(#railPulseL)"/>
+    <rect class="rail-flow-r" x="1276.1" y="0" width="2.4" height="24" rx="1.2" fill="url(#railPulseR)"/>
+  </g>
+  <rect class="cyber-border-flash" x="0.8" y="0.8" width="1278.4" height="78.4" rx="18"/>
+  <path d="M 20 8 L 8 8 L 8 20" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+  <path d="M 1260 8 L 1272 8 L 1272 20" fill="none" stroke="#FF1E46" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+  <path d="M 20 72 L 8 72 L 8 60" fill="none" stroke="#FF1E46" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+  <path d="M 1260 72 L 1272 72 L 1272 60" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+  <rect class="cyber-led" x="1256" y="14" width="6" height="6" rx="1.5" fill="#00F0FF" filter="url(#softGlow)"/>
   
-    <text x="38" y="47" font-size="20" font-weight="700" fill="#FBF3EC">$ ls projects/</text>
-    <rect class="sq" x="887" y="33.5" width="13" height="13" rx="2.5" fill="#FF5A5E" style="animation-delay:0.00s"/><rect class="sq" x="905" y="33.5" width="13" height="13" rx="2.5" fill="#5A0D12" style="animation-delay:0.05s"/><rect class="sq" x="923" y="33.5" width="13" height="13" rx="2.5" fill="#9A1218" style="animation-delay:0.10s"/><rect class="sq" x="941" y="33.5" width="13" height="13" rx="2.5" fill="#E1141A" style="animation-delay:0.15s"/><rect class="sq" x="959" y="33.5" width="13" height="13" rx="2.5" fill="#E1141A" style="animation-delay:0.20s"/><rect class="sq" x="977" y="33.5" width="13" height="13" rx="2.5" fill="#9A1218" style="animation-delay:0.25s"/><rect class="sq" x="995" y="33.5" width="13" height="13" rx="2.5" fill="#FF5A5E" style="animation-delay:0.30s"/><rect class="sq" x="1013" y="33.5" width="13" height="13" rx="2.5" fill="#FF5A5E" style="animation-delay:0.35s"/><rect class="sq" x="1031" y="33.5" width="13" height="13" rx="2.5" fill="#9A1218" style="animation-delay:0.40s"/><rect class="sq" x="1049" y="33.5" width="13" height="13" rx="2.5" fill="#9A1218" style="animation-delay:0.45s"/><rect class="sq" x="1067" y="33.5" width="13" height="13" rx="2.5" fill="#E1141A" style="animation-delay:0.50s"/><rect class="sq" x="1085" y="33.5" width="13" height="13" rx="2.5" fill="#E1141A" style="animation-delay:0.55s"/><rect class="sq" x="1103" y="33.5" width="13" height="13" rx="2.5" fill="#9A1218" style="animation-delay:0.60s"/><rect class="sq" x="1121" y="33.5" width="13" height="13" rx="2.5" fill="#9A1218" style="animation-delay:0.65s"/><rect class="sq" x="1139" y="33.5" width="13" height="13" rx="2.5" fill="#E1141A" style="animation-delay:0.70s"/><rect class="sq" x="1157" y="33.5" width="13" height="13" rx="2.5" fill="#E1141A" style="animation-delay:0.75s"/><rect class="sq" x="1175" y="33.5" width="13" height="13" rx="2.5" fill="#9A1218" style="animation-delay:0.80s"/><rect class="sq" x="1193" y="33.5" width="13" height="13" rx="2.5" fill="#FF5A5E" style="animation-delay:0.85s"/><rect class="sq" x="1211" y="33.5" width="13" height="13" rx="2.5" fill="#FF5A5E" style="animation-delay:0.90s"/><rect class="sq" x="1229" y="33.5" width="13" height="13" rx="2.5" fill="#9A1218" style="animation-delay:0.95s"/>
+  
+    <text class="cyber-cmd" x="38" y="47" font-size="20" font-weight="700" fill="#F8F4F8">$ ls projects/</text>
+    <rect class="sq" x="881" y="33.5" width="13" height="13" rx="2.5" fill="#00F0FF" style="animation-delay:0.00s"/><rect class="sq" x="899" y="33.5" width="13" height="13" rx="2.5" fill="#FF5E8E" style="animation-delay:0.10s"/><rect class="sq" x="917" y="33.5" width="13" height="13" rx="2.5" fill="#5A0D28" style="animation-delay:0.20s"/><rect class="sq" x="935" y="33.5" width="13" height="13" rx="2.5" fill="#A80E38" style="animation-delay:0.30s"/><rect class="sq" x="953" y="33.5" width="13" height="13" rx="2.5" fill="#FF1E46" style="animation-delay:0.40s"/><rect class="sq" x="971" y="33.5" width="13" height="13" rx="2.5" fill="#00F0FF" style="animation-delay:0.50s"/><rect class="sq" x="989" y="33.5" width="13" height="13" rx="2.5" fill="#FF1E46" style="animation-delay:0.60s"/><rect class="sq" x="1007" y="33.5" width="13" height="13" rx="2.5" fill="#A80E38" style="animation-delay:0.70s"/><rect class="sq" x="1025" y="33.5" width="13" height="13" rx="2.5" fill="#FF5E8E" style="animation-delay:0.80s"/><rect class="sq" x="1043" y="33.5" width="13" height="13" rx="2.5" fill="#FF5E8E" style="animation-delay:0.90s"/><rect class="sq" x="1061" y="33.5" width="13" height="13" rx="2.5" fill="#00F0FF" style="animation-delay:1.00s"/><rect class="sq" x="1079" y="33.5" width="13" height="13" rx="2.5" fill="#A80E38" style="animation-delay:1.10s"/><rect class="sq" x="1097" y="33.5" width="13" height="13" rx="2.5" fill="#A80E38" style="animation-delay:1.20s"/><rect class="sq" x="1115" y="33.5" width="13" height="13" rx="2.5" fill="#FF1E46" style="animation-delay:1.30s"/><rect class="sq" x="1133" y="33.5" width="13" height="13" rx="2.5" fill="#FF1E46" style="animation-delay:1.40s"/><rect class="sq" x="1151" y="33.5" width="13" height="13" rx="2.5" fill="#00F0FF" style="animation-delay:1.50s"/><rect class="sq" x="1169" y="33.5" width="13" height="13" rx="2.5" fill="#A80E38" style="animation-delay:1.60s"/><rect class="sq" x="1187" y="33.5" width="13" height="13" rx="2.5" fill="#A80E38" style="animation-delay:1.70s"/><rect class="sq" x="1205" y="33.5" width="13" height="13" rx="2.5" fill="#FF1E46" style="animation-delay:1.80s"/><rect class="sq" x="1223" y="33.5" width="13" height="13" rx="2.5" fill="#FF1E46" style="animation-delay:1.90s"/>
   
 </svg>

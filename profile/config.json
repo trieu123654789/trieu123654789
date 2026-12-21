@@ -101,20 +101,24 @@
       "icon": "mail"
     }
   ],
+  "alwaysDark": true,
+  "cyberpunk": true,
   "theme": {
     "light": {
-      "card": "#FBF3EC",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "secondary": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "card": "#09080E",
+      "border": "#331624",
+      "text": "#F8F4F8",
+      "secondary": "#9A8B9A",
+      "accentCyan": "#00F0FF",
+      "squares": ["#17121E", "#5A0D28", "#A80E38", "#FF1E46", "#FF5E8E"]
     },
     "dark": {
-      "card": "#140A0B",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "secondary": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "card": "#09080E",
+      "border": "#331624",
+      "text": "#F8F4F8",
+      "secondary": "#9A8B9A",
+      "accentCyan": "#00F0FF",
+      "squares": ["#17121E", "#5A0D28", "#A80E38", "#FF1E46", "#FF5E8E"]
     }
   }
 }
