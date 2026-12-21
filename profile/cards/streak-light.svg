@@ -209,7 +209,7 @@
     
     <g class="stat-box" style="animation-delay:0.4s">
       <text x="936" y="82" font-size="14" font-weight="400" fill="#9A8B9A">total contributions</text>
-      <text x="936" y="114" font-size="28" font-weight="700" fill="#FF5E8E" filter="url(#softGlow)">44</text>
+      <text x="936" y="114" font-size="28" font-weight="700" fill="#FF5E8E" filter="url(#softGlow)">46</text>
       <text x="936" y="133" font-size="12.5" font-weight="400" fill="#9A8B9A">Dec 21, 2025 - Dec 21, 2026</text>
     </g>
     <g class="stat-box" style="animation-delay:0.7s">
