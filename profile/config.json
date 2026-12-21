@@ -5,9 +5,9 @@
   "location": "Ho Chi Minh City, Vietnam",
   "photo": "profile/avatar.jpg",
   "photoCrop": {
-    "centerX": 0.54,
-    "centerY": 0.34,
-    "size": 0.46
+    "centerX": 0.545,
+    "centerY": 0.33,
+    "size": 0.35
   },
   "about": [
     {
