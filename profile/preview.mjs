@@ -21,7 +21,7 @@ async function buildHtml() {
   const config = JSON.parse(
     await fs.readFile(path.join(__dirname, 'config.json'), 'utf8')
   );
-  const projects = (config.projects || []).slice(0, 4);
+  const projects = config.projects || [];
   const links = (config.links || []).slice(0, 4);
 
   const renderColumn = (mode) => {
@@ -29,10 +29,12 @@ async function buildHtml() {
     for (let i = 0; i < projects.length; i += 2) {
       const pair = projects
         .slice(i, i + 2)
-        .map(
-          (p, off) =>
-            `<a href="${p.url}" target="_blank" rel="noreferrer"><img src="/profile/cards/project-${i + off}-${mode}.svg" alt="${p.name}" style="width:49%"></a>`
-        )
+        .map((p, off) => {
+          const img = `<img src="/profile/cards/project-${i + off}-${mode}.svg" alt="${p.name}" style="width:49%">`;
+          return p.url
+            ? `<a href="${p.url}" target="_blank" rel="noreferrer">${img}</a>`
+            : img;
+        })
         .join(' ');
       projectPairs.push(`<p class="row">${pair}</p>`);
     }

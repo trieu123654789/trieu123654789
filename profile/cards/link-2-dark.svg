@@ -2,51 +2,39 @@
   <title>LinkedIn</title>
   <defs>
     <clipPath id="cardClip">
-      <rect x="1.5" y="1.5" width="297" height="89" rx="18"/>
+      <rect x="1.2" y="1.2" width="297.6" height="89.6" rx="18"/>
     </clipPath>
-    <pattern id="cyberGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#00F0FF" stroke-opacity="0.045" stroke-width="0.7"/>
-      <circle cx="0" cy="0" r="0.8" fill="#FF1E46" fill-opacity="0.12"/>
+    <pattern id="cyberGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#00F0FF" stroke-opacity="0.025" stroke-width="0.6"/>
     </pattern>
-    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="2.6" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="1.6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <radialGradient id="ambientGlow" cx="15%" cy="10%" r="85%">
-      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.10"/>
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="1.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="ambientGlow" cx="10%" cy="0%" r="90%">
+      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.06"/>
       <stop offset="55%" stop-color="#09080E" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.04"/>
     </radialGradient>
     <linearGradient id="cyberBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.9"/>
-      <stop offset="48%" stop-color="#331624" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.85"/>
-    </linearGradient>
-    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
-      <stop offset="48%" stop-color="#00F0FF" stop-opacity="0.14"/>
-      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#FF1E46" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#331624" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.45"/>
     </linearGradient>
     <linearGradient id="railPulseL" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.55"/>
       <stop offset="100%" stop-color="#FF1E46" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="railPulseR" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FF5E8E" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <style>
@@ -64,81 +52,38 @@
   src: url('data:font/woff2;base64,d09GMgABAAAAAAPoABAAAAAAB/gAAAOOAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiQbHhxaBmA/U1RBVEwAZBEICoQcgzsLGgABNgIkAzAEIAWEJgcgDAcbZQZRFDEm+5lg0+lbYBFaDqM0AQ9jWctqxLim0Z8MLwR5CeJ7nbbvy/HYkoMMh0DOAXFN2ANSSd1NdLWme0HwdBNFIBMFXAT1hLcPm4Iw1ao8fN7e33YjHEEXYDAKaNhd4IkEYAF19/sfIB/2xOX4f4uuaZ2HGUdz2po21rKAIo8mSE9/7/kDpVHgCQYADWMXtESVCHAAACHshCRxYDrQhWhge931M+RYAKYJ0EDlWEt8ni+ZBFSAHN2vuAJME8GAYVlTVA9yk4ctAWAjrBQRurCUvuqaKepRfQGab8vJPCoABTvTUvzFpg2AwyKI+r/rCbRfhhHY+/451FCvQIQ0IWwU8JEAMRL3GIsYMO6SPeaO8JGiESo8AECAAkhX10BNQH0AFNCAjyQBPlI6AB5qkiDCyTWdzSVSAdXea/5yyQWH7HfAvoSpV0iauANwAAgA6GA7OK/GfXScoKg0EcdABEjIYfV3C9J1Vz+HIYamiyu6MjBcDIsrvZzPRJY9NzqfkmT0FsOii5689Envzsciyx7pzgew9OEw57MODlp8Co78gtF5O9h48mSAGu4zrovFlJGt9O2n99ZFBqNg9IzStY4FNcF5Q/fdLJ67ztJr/Sdv69omjnvPZsyrRaPzZvLf3n3ktKE7ho2Y1qOmvaX6Wqi2fO+iV/PHhVyrbm/xn5DRkO3MbsjI6JPjzOlDir1uTG7B0EpnJbEZqbra0SnjjugRXzQ/P6lkwgLXuvk9vWvCCgfm5S0q9P0ktEy/VX1qWvi5s9PpeLVofZ9Vz9efsJ8O3rTqc58vtMbNHxcVUtPWXNtt6IQB4xYNzMpNT6vP6UvysrgLkZEX4vDLqDisgBXDS77rAtACKk3z0rQIoPIs3ksnzRriXvIvp2k/AF4/OrkXPP7qwe+X2My2GqD9IqwUAMErjqnZgHfVj8CYdUfpy6cDmMje/Bq4B27qALz69cItbM6xrpnqNAoYnDTS7MA1HxJGhPhnFJtrjCbPH2MRR2JcBNnTVjE6CgEHP8aKzTXGHQf9N/KgALpDPplwQmQem+qNzmaykDMdWYvIbELsBhLQyBryaF7pIjEbEri5sbmZ2cAo5xj3dj25pbO15YJuvPv0yxso8Cs6SpWbmzpJ7rkA6HtsUMu9CHLoVIRbuSAWFOFv1WUhJBBbmJgw2YjlQjGmQr6JdujkiOWeJNM6c5Q5QHReCnPVUhsAAA==') format('woff2');
 }
     svg, text { font-family: 'JetBrains Mono', monospace; }
-    .card-bg { fill: #09080E; stroke: url(#cyberBorder); stroke-width: 1.6; }
-    .cyber-border-flash {
-      fill: none;
-      stroke: #FF5E8E;
-      stroke-width: 1.8;
-      opacity: 0;
-      animation: borderFlicker 7.2s linear infinite;
-      animation-delay: 3.60s;
-    }
-    @keyframes borderFlicker {
-      0%, 19%, 21.2%, 22.8%, 24%, 68%, 69.4%, 71%, 100% { opacity: 0.06; }
-      20% { opacity: 0.95; }
-      22% { opacity: 0.18; }
-      23.4% { opacity: 0.85; }
-      68.7% { opacity: 0.9; }
-      70.2% { opacity: 0.22; }
-    }
+    .card-bg { fill: #09080E; stroke: url(#cyberBorder); stroke-width: 1.4; }
     .cyber-cmd {
-      filter: url(#neonGlow);
-      animation: neonSignFlicker 6.5s linear infinite;
+      animation: subtleBreath 9s ease-in-out infinite;
       animation-delay: 3.60s;
     }
-    @keyframes neonSignFlicker {
-      0%, 34%, 36%, 37.2%, 38.4%, 78%, 79.2%, 80.4%, 100% { opacity: 1; }
-      34.8% { opacity: 0.25; }
-      36.6% { opacity: 0.45; }
-      37.8% { opacity: 1; }
-      78.6% { opacity: 0.2; }
-      79.8% { opacity: 0.95; }
+    @keyframes subtleBreath {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.86; }
     }
     .cyber-led {
-      animation: ledBlink 2.2s steps(2, end) infinite;
+      animation: ledPulse 3.6s ease-in-out infinite;
       animation-delay: 3.60s;
     }
-    @keyframes ledBlink {
-      0%, 45% { opacity: 1; }
-      50%, 62% { opacity: 0.16; }
-      68%, 100% { opacity: 0.92; }
-    }
-    .cyber-scan {
-      animation: scanSweep 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-      animation-delay: 3.60s;
-    }
-    @keyframes scanSweep {
-      0%   { transform: translateY(-56px); opacity: 0; }
-      8%   { opacity: 1; }
-      90%  { opacity: 1; }
-      100% { transform: translateY(120px); opacity: 0; }
-    }
-    .cyber-grid-drift {
-      animation: gridDrift 4.5s linear infinite;
-    }
-    @keyframes gridDrift {
-      0%   { transform: translateY(0); }
-      100% { transform: translateY(24px); }
+    @keyframes ledPulse {
+      0%, 100% { opacity: 0.85; }
+      50%      { opacity: 0.25; }
     }
     .rail-flow-l {
-      animation: railDrop 2.6s linear infinite;
+      animation: railDrop 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
       animation-delay: 3.60s;
     }
-    .rail-flow-r {
-      animation: railDrop 3.1s linear infinite;
-      animation-delay: 4.50s;
-    }
     @keyframes railDrop {
-      0%   { transform: translateY(-36px); opacity: 0; }
-      12%  { opacity: 1; }
-      88%  { opacity: 1; }
-      100% { transform: translateY(102px); opacity: 0; }
+      0%   { transform: translateY(-40px); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { transform: translateY(104px); opacity: 0; }
     }
     .cursor-blink {
-      animation: curBlink 1.1s steps(2, end) infinite;
+      animation: curBlink 1.3s steps(2, end) infinite;
     }
     @keyframes curBlink {
-      0%, 49% { opacity: 1; }
+      0%, 49% { opacity: 0.9; }
       50%, 100% { opacity: 0; }
     }
     
@@ -157,23 +102,18 @@
   
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
-      .cyber-scan, .cyber-border-flash, .rail-flow-l, .rail-flow-r { opacity: 0 !important; }
+      .rail-flow-l { opacity: 0 !important; }
     }
   </style>
-  <rect class="card-bg" x="0.8" y="0.8" width="298.4" height="90.4" rx="18"/>
+  <rect class="card-bg" x="0.7" y="0.7" width="298.6" height="90.6" rx="18"/>
   <g clip-path="url(#cardClip)">
-    <rect class="cyber-grid-drift" x="0" y="-24" width="300" height="140" fill="url(#cyberGrid)"/>
+    <rect x="0" y="0" width="300" height="92" fill="url(#cyberGrid)"/>
     <rect x="0" y="0" width="300" height="92" fill="url(#ambientGlow)"/>
-    <rect class="cyber-scan" x="0" y="0" width="300" height="52" fill="url(#scanGrad)"/>
-    <rect class="rail-flow-l" x="1.5" y="0" width="3" height="26" rx="1.5" fill="url(#railPulseL)" filter="url(#softGlow)"/>
-    <rect class="rail-flow-r" x="295.5" y="0" width="3" height="26" rx="1.5" fill="url(#railPulseR)" filter="url(#softGlow)"/>
+    <rect class="rail-flow-l" x="1" y="0" width="1.8" height="28" rx="1" fill="url(#railPulseL)"/>
   </g>
-  <rect class="cyber-border-flash" x="0.8" y="0.8" width="298.4" height="90.4" rx="18"/>
-  <path d="M 20 8 L 8 8 L 8 20" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 280 8 L 292 8 L 292 20" fill="none" stroke="#FF1E46" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 20 84 L 8 84 L 8 72" fill="none" stroke="#FF1E46" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 280 84 L 292 84 L 292 72" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <rect class="cyber-led" x="276" y="14" width="6" height="6" rx="1.5" fill="#00F0FF" filter="url(#softGlow)"/>
+  <path d="M 16 7 L 7 7 L 7 16" fill="none" stroke="#00F0FF" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 284 85 L 293 85 L 293 76" fill="none" stroke="#FF1E46" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+  <rect class="cyber-led" x="278" y="15" width="5" height="5" rx="1.5" fill="#00F0FF"/>
   
   
     <g class="lk" style="animation-delay:0.28s">

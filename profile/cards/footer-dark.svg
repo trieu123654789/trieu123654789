@@ -2,51 +2,39 @@
   <title>git push origin main — Everything up-to-date</title>
   <defs>
     <clipPath id="cardClip">
-      <rect x="1.5" y="1.5" width="1277" height="169" rx="18"/>
+      <rect x="1.2" y="1.2" width="1277.6" height="169.6" rx="18"/>
     </clipPath>
-    <pattern id="cyberGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#00F0FF" stroke-opacity="0.045" stroke-width="0.7"/>
-      <circle cx="0" cy="0" r="0.8" fill="#FF1E46" fill-opacity="0.12"/>
+    <pattern id="cyberGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#00F0FF" stroke-opacity="0.025" stroke-width="0.6"/>
     </pattern>
-    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="2.6" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="1.6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <radialGradient id="ambientGlow" cx="15%" cy="10%" r="85%">
-      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.10"/>
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="1.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="ambientGlow" cx="10%" cy="0%" r="90%">
+      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.06"/>
       <stop offset="55%" stop-color="#09080E" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.04"/>
     </radialGradient>
     <linearGradient id="cyberBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.9"/>
-      <stop offset="48%" stop-color="#331624" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.85"/>
-    </linearGradient>
-    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
-      <stop offset="48%" stop-color="#00F0FF" stop-opacity="0.14"/>
-      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#FF1E46" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#331624" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.45"/>
     </linearGradient>
     <linearGradient id="railPulseL" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.55"/>
       <stop offset="100%" stop-color="#FF1E46" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="railPulseR" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FF5E8E" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <style>
@@ -64,81 +52,38 @@
   src: url('data:font/woff2;base64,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') format('woff2');
 }
     svg, text { font-family: 'JetBrains Mono', monospace; }
-    .card-bg { fill: #09080E; stroke: url(#cyberBorder); stroke-width: 1.6; }
-    .cyber-border-flash {
-      fill: none;
-      stroke: #FF5E8E;
-      stroke-width: 1.8;
-      opacity: 0;
-      animation: borderFlicker 7.2s linear infinite;
-      animation-delay: 3.80s;
-    }
-    @keyframes borderFlicker {
-      0%, 19%, 21.2%, 22.8%, 24%, 68%, 69.4%, 71%, 100% { opacity: 0.06; }
-      20% { opacity: 0.95; }
-      22% { opacity: 0.18; }
-      23.4% { opacity: 0.85; }
-      68.7% { opacity: 0.9; }
-      70.2% { opacity: 0.22; }
-    }
+    .card-bg { fill: #09080E; stroke: url(#cyberBorder); stroke-width: 1.4; }
     .cyber-cmd {
-      filter: url(#neonGlow);
-      animation: neonSignFlicker 6.5s linear infinite;
+      animation: subtleBreath 9s ease-in-out infinite;
       animation-delay: 3.80s;
     }
-    @keyframes neonSignFlicker {
-      0%, 34%, 36%, 37.2%, 38.4%, 78%, 79.2%, 80.4%, 100% { opacity: 1; }
-      34.8% { opacity: 0.25; }
-      36.6% { opacity: 0.45; }
-      37.8% { opacity: 1; }
-      78.6% { opacity: 0.2; }
-      79.8% { opacity: 0.95; }
+    @keyframes subtleBreath {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.86; }
     }
     .cyber-led {
-      animation: ledBlink 2.2s steps(2, end) infinite;
+      animation: ledPulse 3.6s ease-in-out infinite;
       animation-delay: 3.80s;
     }
-    @keyframes ledBlink {
-      0%, 45% { opacity: 1; }
-      50%, 62% { opacity: 0.16; }
-      68%, 100% { opacity: 0.92; }
-    }
-    .cyber-scan {
-      animation: scanSweep 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-      animation-delay: 3.80s;
-    }
-    @keyframes scanSweep {
-      0%   { transform: translateY(-56px); opacity: 0; }
-      8%   { opacity: 1; }
-      90%  { opacity: 1; }
-      100% { transform: translateY(200px); opacity: 0; }
-    }
-    .cyber-grid-drift {
-      animation: gridDrift 4.5s linear infinite;
-    }
-    @keyframes gridDrift {
-      0%   { transform: translateY(0); }
-      100% { transform: translateY(24px); }
+    @keyframes ledPulse {
+      0%, 100% { opacity: 0.85; }
+      50%      { opacity: 0.25; }
     }
     .rail-flow-l {
-      animation: railDrop 2.6s linear infinite;
+      animation: railDrop 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
       animation-delay: 3.80s;
     }
-    .rail-flow-r {
-      animation: railDrop 3.1s linear infinite;
-      animation-delay: 4.70s;
-    }
     @keyframes railDrop {
-      0%   { transform: translateY(-58px); opacity: 0; }
-      12%  { opacity: 1; }
-      88%  { opacity: 1; }
-      100% { transform: translateY(182px); opacity: 0; }
+      0%   { transform: translateY(-50px); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { transform: translateY(184px); opacity: 0; }
     }
     .cursor-blink {
-      animation: curBlink 1.1s steps(2, end) infinite;
+      animation: curBlink 1.3s steps(2, end) infinite;
     }
     @keyframes curBlink {
-      0%, 49% { opacity: 1; }
+      0%, 49% { opacity: 0.9; }
       50%, 100% { opacity: 0; }
     }
     
@@ -165,24 +110,19 @@
   
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
-      .cyber-scan, .cyber-border-flash, .rail-flow-l, .rail-flow-r { opacity: 0 !important; }
+      .rail-flow-l { opacity: 0 !important; }
     }
   </style>
-  <rect class="card-bg" x="0.8" y="0.8" width="1278.4" height="170.4" rx="18"/>
+  <rect class="card-bg" x="0.7" y="0.7" width="1278.6" height="170.6" rx="18"/>
   <g clip-path="url(#cardClip)">
-    <rect class="cyber-grid-drift" x="0" y="-24" width="1280" height="220" fill="url(#cyberGrid)"/>
+    <rect x="0" y="0" width="1280" height="172" fill="url(#cyberGrid)"/>
     <rect x="0" y="0" width="1280" height="172" fill="url(#ambientGlow)"/>
-    <rect class="cyber-scan" x="0" y="0" width="1280" height="52" fill="url(#scanGrad)"/>
-    <rect class="rail-flow-l" x="1.5" y="0" width="3" height="48" rx="1.5" fill="url(#railPulseL)" filter="url(#softGlow)"/>
-    <rect class="rail-flow-r" x="1275.5" y="0" width="3" height="48" rx="1.5" fill="url(#railPulseR)" filter="url(#softGlow)"/>
+    <rect class="rail-flow-l" x="1" y="0" width="1.8" height="38" rx="1" fill="url(#railPulseL)"/>
   </g>
-  <rect class="cyber-border-flash" x="0.8" y="0.8" width="1278.4" height="170.4" rx="18"/>
-  <path d="M 20 8 L 8 8 L 8 20" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 1260 8 L 1272 8 L 1272 20" fill="none" stroke="#FF1E46" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 20 164 L 8 164 L 8 152" fill="none" stroke="#FF1E46" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 1260 164 L 1272 164 L 1272 152" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <rect class="cyber-led" x="1256" y="14" width="6" height="6" rx="1.5" fill="#00F0FF" filter="url(#softGlow)"/>
-  <text x="1246" y="20" text-anchor="end" font-size="10" font-weight="700" letter-spacing="1.2" fill="#00F0FF" opacity="0.72">DEPLOY::OK</text>
+  <path d="M 16 7 L 7 7 L 7 16" fill="none" stroke="#00F0FF" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 1264 165 L 1273 165 L 1273 156" fill="none" stroke="#FF1E46" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+  <rect class="cyber-led" x="1258" y="15" width="5" height="5" rx="1.5" fill="#00F0FF"/>
+  <text x="1248" y="20" text-anchor="end" font-size="10" font-weight="400" letter-spacing="1.2" fill="#9A8B9A" opacity="0.75">DEPLOY::OK</text>
   
     <text class="cyber-cmd" x="36" y="50" font-size="24" font-weight="700" fill="#F8F4F8">$ git push origin main</text>
     

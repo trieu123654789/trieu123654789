@@ -2,51 +2,39 @@
   <title>GitHub Stats</title>
   <defs>
     <clipPath id="cardClip">
-      <rect x="1.5" y="1.5" width="627" height="403" rx="18"/>
+      <rect x="1.2" y="1.2" width="627.6" height="403.6" rx="18"/>
     </clipPath>
-    <pattern id="cyberGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#00F0FF" stroke-opacity="0.045" stroke-width="0.7"/>
-      <circle cx="0" cy="0" r="0.8" fill="#FF1E46" fill-opacity="0.12"/>
+    <pattern id="cyberGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#00F0FF" stroke-opacity="0.025" stroke-width="0.6"/>
     </pattern>
-    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="2.6" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="1.6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <radialGradient id="ambientGlow" cx="15%" cy="10%" r="85%">
-      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.10"/>
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="1.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="ambientGlow" cx="10%" cy="0%" r="90%">
+      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.06"/>
       <stop offset="55%" stop-color="#09080E" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.04"/>
     </radialGradient>
     <linearGradient id="cyberBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.9"/>
-      <stop offset="48%" stop-color="#331624" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.85"/>
-    </linearGradient>
-    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
-      <stop offset="48%" stop-color="#00F0FF" stop-opacity="0.14"/>
-      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#FF1E46" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#331624" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.45"/>
     </linearGradient>
     <linearGradient id="railPulseL" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.55"/>
       <stop offset="100%" stop-color="#FF1E46" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="railPulseR" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FF1E46" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FF5E8E" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <style>
@@ -64,81 +52,38 @@
   src: url('data:font/woff2;base64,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') format('woff2');
 }
     svg, text { font-family: 'JetBrains Mono', monospace; }
-    .card-bg { fill: #09080E; stroke: url(#cyberBorder); stroke-width: 1.6; }
-    .cyber-border-flash {
-      fill: none;
-      stroke: #FF5E8E;
-      stroke-width: 1.8;
-      opacity: 0;
-      animation: borderFlicker 7.2s linear infinite;
-      animation-delay: 1.20s;
-    }
-    @keyframes borderFlicker {
-      0%, 19%, 21.2%, 22.8%, 24%, 68%, 69.4%, 71%, 100% { opacity: 0.06; }
-      20% { opacity: 0.95; }
-      22% { opacity: 0.18; }
-      23.4% { opacity: 0.85; }
-      68.7% { opacity: 0.9; }
-      70.2% { opacity: 0.22; }
-    }
+    .card-bg { fill: #09080E; stroke: url(#cyberBorder); stroke-width: 1.4; }
     .cyber-cmd {
-      filter: url(#neonGlow);
-      animation: neonSignFlicker 6.5s linear infinite;
+      animation: subtleBreath 9s ease-in-out infinite;
       animation-delay: 1.20s;
     }
-    @keyframes neonSignFlicker {
-      0%, 34%, 36%, 37.2%, 38.4%, 78%, 79.2%, 80.4%, 100% { opacity: 1; }
-      34.8% { opacity: 0.25; }
-      36.6% { opacity: 0.45; }
-      37.8% { opacity: 1; }
-      78.6% { opacity: 0.2; }
-      79.8% { opacity: 0.95; }
+    @keyframes subtleBreath {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.86; }
     }
     .cyber-led {
-      animation: ledBlink 2.2s steps(2, end) infinite;
+      animation: ledPulse 3.6s ease-in-out infinite;
       animation-delay: 1.20s;
     }
-    @keyframes ledBlink {
-      0%, 45% { opacity: 1; }
-      50%, 62% { opacity: 0.16; }
-      68%, 100% { opacity: 0.92; }
-    }
-    .cyber-scan {
-      animation: scanSweep 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-      animation-delay: 1.20s;
-    }
-    @keyframes scanSweep {
-      0%   { transform: translateY(-56px); opacity: 0; }
-      8%   { opacity: 1; }
-      90%  { opacity: 1; }
-      100% { transform: translateY(434px); opacity: 0; }
-    }
-    .cyber-grid-drift {
-      animation: gridDrift 4.5s linear infinite;
-    }
-    @keyframes gridDrift {
-      0%   { transform: translateY(0); }
-      100% { transform: translateY(24px); }
+    @keyframes ledPulse {
+      0%, 100% { opacity: 0.85; }
+      50%      { opacity: 0.25; }
     }
     .rail-flow-l {
-      animation: railDrop 2.6s linear infinite;
+      animation: railDrop 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
       animation-delay: 1.20s;
     }
-    .rail-flow-r {
-      animation: railDrop 3.1s linear infinite;
-      animation-delay: 2.10s;
-    }
     @keyframes railDrop {
-      0%   { transform: translateY(-82px); opacity: 0; }
-      12%  { opacity: 1; }
-      88%  { opacity: 1; }
-      100% { transform: translateY(416px); opacity: 0; }
+      0%   { transform: translateY(-76px); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { transform: translateY(418px); opacity: 0; }
     }
     .cursor-blink {
-      animation: curBlink 1.1s steps(2, end) infinite;
+      animation: curBlink 1.3s steps(2, end) infinite;
     }
     @keyframes curBlink {
-      0%, 49% { opacity: 1; }
+      0%, 49% { opacity: 0.9; }
       50%, 100% { opacity: 0; }
     }
     
@@ -146,14 +91,11 @@
       animation: dropBlock 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes dropBlock {
-      0%   { opacity: 0; transform: translateY(-32px) scale(0.85); }
-      6%   { opacity: 1; transform: translateY(0) scale(1); }
-      46%  { opacity: 1; }
-      50%  { opacity: 0.55; }
-      54%  { opacity: 1; }
-      84%  { opacity: 1; transform: translateY(0); }
-      91%  { opacity: 0; transform: translateY(14px); }
-      100% { opacity: 0; transform: translateY(-32px) scale(0.85); }
+      0%   { opacity: 0; transform: translateY(-18px); }
+      6%   { opacity: 1; transform: translateY(0); }
+      86%  { opacity: 1; transform: translateY(0); }
+      93%  { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 0; transform: translateY(-18px); }
     }
     .val { animation: valPop 12s ease-out infinite; }
     @keyframes valPop {
@@ -166,24 +108,19 @@
   
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
-      .cyber-scan, .cyber-border-flash, .rail-flow-l, .rail-flow-r { opacity: 0 !important; }
+      .rail-flow-l { opacity: 0 !important; }
     }
   </style>
-  <rect class="card-bg" x="0.8" y="0.8" width="628.4" height="404.4" rx="18"/>
+  <rect class="card-bg" x="0.7" y="0.7" width="628.6" height="404.6" rx="18"/>
   <g clip-path="url(#cardClip)">
-    <rect class="cyber-grid-drift" x="0" y="-24" width="630" height="454" fill="url(#cyberGrid)"/>
+    <rect x="0" y="0" width="630" height="406" fill="url(#cyberGrid)"/>
     <rect x="0" y="0" width="630" height="406" fill="url(#ambientGlow)"/>
-    <rect class="cyber-scan" x="0" y="0" width="630" height="52" fill="url(#scanGrad)"/>
-    <rect class="rail-flow-l" x="1.5" y="0" width="3" height="72" rx="1.5" fill="url(#railPulseL)" filter="url(#softGlow)"/>
-    <rect class="rail-flow-r" x="625.5" y="0" width="3" height="72" rx="1.5" fill="url(#railPulseR)" filter="url(#softGlow)"/>
+    <rect class="rail-flow-l" x="1" y="0" width="1.8" height="64" rx="1" fill="url(#railPulseL)"/>
   </g>
-  <rect class="cyber-border-flash" x="0.8" y="0.8" width="628.4" height="404.4" rx="18"/>
-  <path d="M 20 8 L 8 8 L 8 20" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 610 8 L 622 8 L 622 20" fill="none" stroke="#FF1E46" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 20 398 L 8 398 L 8 386" fill="none" stroke="#FF1E46" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 610 398 L 622 398 L 622 386" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <rect class="cyber-led" x="606" y="14" width="6" height="6" rx="1.5" fill="#00F0FF" filter="url(#softGlow)"/>
-  <text x="596" y="20" text-anchor="end" font-size="10" font-weight="700" letter-spacing="1.2" fill="#00F0FF" opacity="0.72">DATA::SAMPLE</text>
+  <path d="M 16 7 L 7 7 L 7 16" fill="none" stroke="#00F0FF" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 614 399 L 623 399 L 623 390" fill="none" stroke="#FF1E46" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+  <rect class="cyber-led" x="608" y="15" width="5" height="5" rx="1.5" fill="#00F0FF"/>
+  <text x="598" y="20" text-anchor="end" font-size="10" font-weight="400" letter-spacing="1.2" fill="#9A8B9A" opacity="0.75">DATA::SAMPLE</text>
   
     <text class="cyber-cmd" x="32" y="50" font-size="24" font-weight="700" fill="#F8F4F8">$ git stats</text>
     <text x="596" y="48" text-anchor="end" font-size="11.5" font-weight="400" fill="#9A8B9A">Sample data</text>

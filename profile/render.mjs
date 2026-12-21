@@ -265,164 +265,103 @@ function wrapSvg({
 }) {
   const cyan = palette.accentCyan || '#00F0FF';
   const neon = palette.squares[3] || '#FF1E46';
-  const bright = palette.squares[4] || '#FF5E8E';
   const d = phaseDelay.toFixed(2);
-  const railH = Math.max(24, Math.min(72, Math.round(height * 0.28)));
+  const railH = Math.max(28, Math.min(64, Math.round(height * 0.22)));
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(title)}">
   <title>${escapeXml(title)}</title>
   <defs>
     <clipPath id="cardClip">
-      <rect x="1.5" y="1.5" width="${width - 3}" height="${height - 3}" rx="18"/>
+      <rect x="1.2" y="1.2" width="${width - 2.4}" height="${height - 2.4}" rx="18"/>
     </clipPath>
-    <pattern id="cyberGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="${cyan}" stroke-opacity="0.045" stroke-width="0.7"/>
-      <circle cx="0" cy="0" r="0.8" fill="${neon}" fill-opacity="0.12"/>
+    <pattern id="cyberGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="${cyan}" stroke-opacity="0.025" stroke-width="0.6"/>
     </pattern>
-    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="2.6" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="1.6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <radialGradient id="ambientGlow" cx="15%" cy="10%" r="85%">
-      <stop offset="0%" stop-color="${neon}" stop-opacity="0.10"/>
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="1.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="ambientGlow" cx="10%" cy="0%" r="90%">
+      <stop offset="0%" stop-color="${neon}" stop-opacity="0.06"/>
       <stop offset="55%" stop-color="#09080E" stop-opacity="0"/>
-      <stop offset="100%" stop-color="${cyan}" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="${cyan}" stop-opacity="0.04"/>
     </radialGradient>
     <linearGradient id="cyberBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${neon}" stop-opacity="0.9"/>
-      <stop offset="48%" stop-color="${palette.border}" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="${cyan}" stop-opacity="0.85"/>
-    </linearGradient>
-    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="${cyan}" stop-opacity="0"/>
-      <stop offset="48%" stop-color="${cyan}" stop-opacity="0.14"/>
-      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="${neon}" stop-opacity="0"/>
+      <stop offset="0%" stop-color="${neon}" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="${palette.border}" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="${cyan}" stop-opacity="0.45"/>
     </linearGradient>
     <linearGradient id="railPulseL" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="${cyan}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="${cyan}" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="${cyan}" stop-opacity="0.55"/>
       <stop offset="100%" stop-color="${neon}" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="railPulseR" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="${neon}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="${bright}" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="${cyan}" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <style>
     ${fontCss}
     svg, text { font-family: 'JetBrains Mono', monospace; }
-    .card-bg { fill: ${palette.card}; stroke: url(#cyberBorder); stroke-width: 1.6; }
-    .cyber-border-flash {
-      fill: none;
-      stroke: ${bright};
-      stroke-width: 1.8;
-      opacity: 0;
-      animation: borderFlicker 7.2s linear infinite;
-      animation-delay: ${d}s;
-    }
-    @keyframes borderFlicker {
-      0%, 19%, 21.2%, 22.8%, 24%, 68%, 69.4%, 71%, 100% { opacity: 0.06; }
-      20% { opacity: 0.95; }
-      22% { opacity: 0.18; }
-      23.4% { opacity: 0.85; }
-      68.7% { opacity: 0.9; }
-      70.2% { opacity: 0.22; }
-    }
+    .card-bg { fill: ${palette.card}; stroke: url(#cyberBorder); stroke-width: 1.4; }
     .cyber-cmd {
-      filter: url(#neonGlow);
-      animation: neonSignFlicker 6.5s linear infinite;
+      animation: subtleBreath 9s ease-in-out infinite;
       animation-delay: ${d}s;
     }
-    @keyframes neonSignFlicker {
-      0%, 34%, 36%, 37.2%, 38.4%, 78%, 79.2%, 80.4%, 100% { opacity: 1; }
-      34.8% { opacity: 0.25; }
-      36.6% { opacity: 0.45; }
-      37.8% { opacity: 1; }
-      78.6% { opacity: 0.2; }
-      79.8% { opacity: 0.95; }
+    @keyframes subtleBreath {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.86; }
     }
     .cyber-led {
-      animation: ledBlink 2.2s steps(2, end) infinite;
+      animation: ledPulse 3.6s ease-in-out infinite;
       animation-delay: ${d}s;
     }
-    @keyframes ledBlink {
-      0%, 45% { opacity: 1; }
-      50%, 62% { opacity: 0.16; }
-      68%, 100% { opacity: 0.92; }
-    }
-    .cyber-scan {
-      animation: scanSweep 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-      animation-delay: ${d}s;
-    }
-    @keyframes scanSweep {
-      0%   { transform: translateY(-56px); opacity: 0; }
-      8%   { opacity: 1; }
-      90%  { opacity: 1; }
-      100% { transform: translateY(${height + 28}px); opacity: 0; }
-    }
-    .cyber-grid-drift {
-      animation: gridDrift 4.5s linear infinite;
-    }
-    @keyframes gridDrift {
-      0%   { transform: translateY(0); }
-      100% { transform: translateY(24px); }
+    @keyframes ledPulse {
+      0%, 100% { opacity: 0.85; }
+      50%      { opacity: 0.25; }
     }
     .rail-flow-l {
-      animation: railDrop 2.6s linear infinite;
+      animation: railDrop 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
       animation-delay: ${d}s;
     }
-    .rail-flow-r {
-      animation: railDrop 3.1s linear infinite;
-      animation-delay: ${(phaseDelay + 0.9).toFixed(2)}s;
-    }
     @keyframes railDrop {
-      0%   { transform: translateY(-${railH + 10}px); opacity: 0; }
-      12%  { opacity: 1; }
-      88%  { opacity: 1; }
-      100% { transform: translateY(${height + 10}px); opacity: 0; }
+      0%   { transform: translateY(-${railH + 12}px); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { transform: translateY(${height + 12}px); opacity: 0; }
     }
     .cursor-blink {
-      animation: curBlink 1.1s steps(2, end) infinite;
+      animation: curBlink 1.3s steps(2, end) infinite;
     }
     @keyframes curBlink {
-      0%, 49% { opacity: 1; }
+      0%, 49% { opacity: 0.9; }
       50%, 100% { opacity: 0; }
     }
     ${extraCss}
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
-      .cyber-scan, .cyber-border-flash, .rail-flow-l, .rail-flow-r { opacity: 0 !important; }
+      .rail-flow-l { opacity: 0 !important; }
     }
   </style>
-  <rect class="card-bg" x="0.8" y="0.8" width="${width - 1.6}" height="${height - 1.6}" rx="18"/>
+  <rect class="card-bg" x="0.7" y="0.7" width="${width - 1.4}" height="${height - 1.4}" rx="18"/>
   <g clip-path="url(#cardClip)">
-    <rect class="cyber-grid-drift" x="0" y="-24" width="${width}" height="${height + 48}" fill="url(#cyberGrid)"/>
+    <rect x="0" y="0" width="${width}" height="${height}" fill="url(#cyberGrid)"/>
     <rect x="0" y="0" width="${width}" height="${height}" fill="url(#ambientGlow)"/>
-    <rect class="cyber-scan" x="0" y="0" width="${width}" height="52" fill="url(#scanGrad)"/>
-    <rect class="rail-flow-l" x="1.5" y="0" width="3" height="${railH}" rx="1.5" fill="url(#railPulseL)" filter="url(#softGlow)"/>
-    <rect class="rail-flow-r" x="${width - 4.5}" y="0" width="3" height="${railH}" rx="1.5" fill="url(#railPulseR)" filter="url(#softGlow)"/>
+    <rect class="rail-flow-l" x="1" y="0" width="1.8" height="${railH}" rx="1" fill="url(#railPulseL)"/>
   </g>
-  <rect class="cyber-border-flash" x="0.8" y="0.8" width="${width - 1.6}" height="${height - 1.6}" rx="18"/>
-  <path d="M 20 8 L 8 8 L 8 20" fill="none" stroke="${cyan}" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M ${width - 20} 8 L ${width - 8} 8 L ${width - 8} 20" fill="none" stroke="${neon}" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 20 ${height - 8} L 8 ${height - 8} L 8 ${height - 20}" fill="none" stroke="${neon}" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M ${width - 20} ${height - 8} L ${width - 8} ${height - 8} L ${width - 8} ${height - 20}" fill="none" stroke="${cyan}" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <rect class="cyber-led" x="${width - 24}" y="14" width="6" height="6" rx="1.5" fill="${cyan}" filter="url(#softGlow)"/>
+  <path d="M 16 7 L 7 7 L 7 16" fill="none" stroke="${cyan}" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+  <path d="M ${width - 16} ${height - 7} L ${width - 7} ${height - 7} L ${width - 7} ${height - 16}" fill="none" stroke="${neon}" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+  <rect class="cyber-led" x="${width - 22}" y="15" width="5" height="5" rx="1.5" fill="${cyan}"/>
   ${
     hudTag
-      ? `<text x="${width - 34}" y="20" text-anchor="end" font-size="10" font-weight="700" letter-spacing="1.2" fill="${cyan}" opacity="0.72">${escapeXml(hudTag)}</text>`
+      ? `<text x="${width - 32}" y="20" text-anchor="end" font-size="10" font-weight="400" letter-spacing="1.2" fill="${palette.secondary}" opacity="0.75">${escapeXml(hudTag)}</text>`
       : ''
   }
   ${body}
@@ -863,80 +802,61 @@ async function renderHeaderCard(config, portraitGrid, mode, palette) {
     .px {
       transform-box: fill-box;
       transform-origin: center;
-      animation: pxBlinkWave 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: pxBlinkWave 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes pxBlinkWave {
-      0%    { opacity: 0; transform: scale(0.25); }
-      5%    { opacity: 1; transform: scale(1.12); }
-      9%    { opacity: 1; transform: scale(1); }
-      28%   { opacity: 1; transform: scale(1); }
-      31%   { opacity: 0.18; transform: scale(0.86); }
-      34%   { opacity: 1; transform: scale(1.12); }
-      38%   { opacity: 1; transform: scale(1); }
-      58%   { opacity: 1; transform: scale(1); }
-      61%   { opacity: 0.18; transform: scale(0.86); }
-      64%   { opacity: 1; transform: scale(1.12); }
-      68%   { opacity: 1; transform: scale(1); }
-      84%   { opacity: 1; transform: scale(1); }
-      90%   { opacity: 0; transform: scale(0.25); }
-      100%  { opacity: 0; transform: scale(0.25); }
+      0%    { opacity: 0; transform: scale(0.4); }
+      6%    { opacity: 1; transform: scale(1); }
+      40%   { opacity: 1; transform: scale(1); }
+      44%   { opacity: 0.62; transform: scale(0.95); }
+      48%   { opacity: 1; transform: scale(1.04); }
+      52%   { opacity: 1; transform: scale(1); }
+      86%   { opacity: 1; transform: scale(1); }
+      92%   { opacity: 0; transform: scale(0.4); }
+      100%  { opacity: 0; transform: scale(0.4); }
     }
     .holo-beam {
-      animation: holoSweepLR 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      animation: holoSweepLR 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
     @keyframes holoSweepLR {
       0%   { transform: translateX(${pX}px); opacity: 0; }
-      10%  { opacity: 0.85; }
-      88%  { opacity: 0.85; }
-      100% { transform: translateX(${(pX + 40 * pCell - 6).toFixed(1)}px); opacity: 0; }
+      15%  { opacity: 0.38; }
+      85%  { opacity: 0.38; }
+      100% { transform: translateX(${(pX + 40 * pCell - 4).toFixed(1)}px); opacity: 0; }
     }
-    .bg-sq { animation: bgFade 12s ease-in-out infinite; }
+    .bg-sq { animation: bgFade 14s ease-in-out infinite; }
     @keyframes bgFade {
-      0%, 10%  { fill: var(--rfill); opacity: 0.95; }
-      18%, 84% { fill: ${emptyColor}; opacity: 0.85; }
-      92%, 100%{ fill: var(--rfill); opacity: 0.95; }
+      0%, 9%   { fill: var(--rfill); opacity: 0.9; }
+      16%, 86% { fill: ${emptyColor}; opacity: 0.85; }
+      93%, 100%{ fill: var(--rfill); opacity: 0.9; }
     }
     .nm {
       transform-box: fill-box;
       transform-origin: center;
-      animation: nameLight 12s ease-in-out infinite;
+      animation: nameLight 14s ease-in-out infinite;
     }
     @keyframes nameLight {
-      0%, 9%   { fill: var(--rfill); transform: scale(0.95); opacity: 0.9; }
-      15%      { fill: var(--lfill); transform: scale(1.08); opacity: 1; }
-      19%      { fill: var(--lfill); transform: scale(1); opacity: 1; }
-      32%      { fill: var(--lfill); opacity: 1; }
-      36%      { fill: ${cyan}; transform: scale(1.12); opacity: 1; }
-      41%      { fill: var(--lfill); transform: scale(1); opacity: 1; }
-      58%      { fill: var(--lfill); opacity: 1; }
-      59.2%    { fill: ${cyan}; opacity: 0.35; }
-      60.4%    { fill: var(--lfill); opacity: 1; }
-      61.4%    { fill: ${palette.squares[4]}; opacity: 0.45; }
-      62.6%    { fill: var(--lfill); opacity: 1; }
-      84%      { fill: var(--lfill); transform: scale(1); opacity: 1; }
-      92%, 100%{ fill: var(--rfill); transform: scale(0.95); opacity: 0.9; }
+      0%, 8%   { fill: var(--rfill); transform: scale(0.96); }
+      14%      { fill: var(--lfill); transform: scale(1.04); }
+      18%      { fill: var(--lfill); transform: scale(1); }
+      38%      { fill: var(--lfill); }
+      42%      { fill: ${palette.squares[4]}; transform: scale(1.05); }
+      46%      { fill: var(--lfill); transform: scale(1); }
+      86%      { fill: var(--lfill); transform: scale(1); }
+      93%, 100%{ fill: var(--rfill); transform: scale(0.96); }
     }
-    .glitch-ghost {
-      opacity: 0;
-      animation: glitchEcho 12s steps(1, end) infinite;
-    }
-    @keyframes glitchEcho {
-      0%, 58.6%, 60.2%, 61.6%, 62.6%, 100% { opacity: 0; transform: translate(0, 0); }
-      58.8% { opacity: 0.55; transform: translate(4px, -1px); }
-      59.5% { opacity: 0.45; transform: translate(-3px, 1px); }
-      61.2% { opacity: 0.5; transform: translate(3px, 0); }
-    }
-    .meta-in { animation: metaFade 12s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .glitch-ghost { display: none; }
+    .meta-in { animation: metaFade 14s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
     @keyframes metaFade {
-      0%, 4%   { opacity: 0; transform: translateY(12px); }
-      12%, 84% { opacity: 1; transform: translateY(0); }
-      91%, 100%{ opacity: 0; transform: translateY(-6px); }
+      0%, 4%   { opacity: 0; transform: translateY(10px); }
+      12%, 86% { opacity: 1; transform: translateY(0); }
+      93%, 100%{ opacity: 0; transform: translateY(-4px); }
     }
   `;
 
   const body = `
     <g>${portraitRects.join('')}</g>
-    <rect class="holo-beam" x="0" y="${pY}" width="5" height="${(40 * pCell).toFixed(1)}" rx="2.5" fill="${cyan}" filter="url(#neonGlow)"/>
+    <rect class="holo-beam" x="0" y="${pY}" width="2.5" height="${(40 * pCell).toFixed(1)}" rx="1.2" fill="${cyan}"/>
     <g class="glitch-ghost">${glitchGhostRects.join('')}</g>
     <g>${nameGridRects.join('')}</g>
     ${roleSvg}
@@ -1029,26 +949,23 @@ async function renderAboutCard(config, mode, palette) {
       100% { stroke-dashoffset: ${lineLen}; }
     }
     .branch-pulse {
-      animation: pulseDown 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      animation: pulseDown 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
     @keyframes pulseDown {
       0%   { transform: translateY(0); opacity: 0; }
-      12%  { opacity: 1; }
-      85%  { opacity: 1; }
+      15%  { opacity: 0.75; }
+      85%  { opacity: 0.75; }
       100% { transform: translateY(${lineLen}px); opacity: 0; }
     }
     .commit-row {
-      animation: rowPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: rowPop 13s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes rowPop {
-      0%   { opacity: 0; transform: translateY(24px); }
+      0%   { opacity: 0; transform: translateY(12px); }
       8%   { opacity: 1; transform: translateY(0); }
-      44%  { opacity: 1; transform: translateX(0); }
-      47%  { opacity: 0.55; transform: translateX(4px); }
-      50%  { opacity: 1; transform: translateX(0); }
-      84%  { opacity: 1; transform: translateY(0); }
-      91%  { opacity: 0; transform: translateY(-10px); }
-      100% { opacity: 0; transform: translateY(24px); }
+      86%  { opacity: 1; transform: translateY(0); }
+      93%  { opacity: 0; transform: translateY(-4px); }
+      100% { opacity: 0; transform: translateY(12px); }
     }
   `;
 
@@ -1123,20 +1040,20 @@ async function renderStackCard(config, mode, palette) {
       animation: tileFlip 13s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes tileFlip {
-      0%   { opacity: 0; transform: translateY(26px) scaleX(0.08); }
+      0%   { opacity: 0; transform: translateY(12px) scaleX(0.15); }
       7%   { opacity: 1; transform: translateY(0) scaleX(1); }
-      84%  { opacity: 1; transform: translateY(0) scaleX(1); }
-      91%  { opacity: 0; transform: translateY(-10px) scaleX(0.08); }
-      100% { opacity: 0; transform: translateY(26px) scaleX(0.08); }
+      86%  { opacity: 1; transform: translateY(0) scaleX(1); }
+      93%  { opacity: 0; transform: translateY(-4px) scaleX(0.15); }
+      100% { opacity: 0; transform: translateY(12px) scaleX(0.15); }
     }
     .tile-glow {
       opacity: 0;
-      animation: tileWave 3.6s ease-in-out infinite;
+      animation: tileWave 7.5s ease-in-out infinite;
     }
     @keyframes tileWave {
       0%, 100% { opacity: 0; }
-      14%      { opacity: 0.95; }
-      30%      { opacity: 0; }
+      10%      { opacity: 0.35; }
+      22%      { opacity: 0; }
     }
   `;
 
@@ -1242,14 +1159,11 @@ async function renderStatsCard(data, mode, palette) {
       animation: dropBlock 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes dropBlock {
-      0%   { opacity: 0; transform: translateY(-32px) scale(0.85); }
-      6%   { opacity: 1; transform: translateY(0) scale(1); }
-      46%  { opacity: 1; }
-      50%  { opacity: 0.55; }
-      54%  { opacity: 1; }
-      84%  { opacity: 1; transform: translateY(0); }
-      91%  { opacity: 0; transform: translateY(14px); }
-      100% { opacity: 0; transform: translateY(-32px) scale(0.85); }
+      0%   { opacity: 0; transform: translateY(-18px); }
+      6%   { opacity: 1; transform: translateY(0); }
+      86%  { opacity: 1; transform: translateY(0); }
+      93%  { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 0; transform: translateY(-18px); }
     }
     .val { animation: valPop 12s ease-out infinite; }
     @keyframes valPop {
@@ -1368,15 +1282,11 @@ async function renderLanguagesCard(data, mode, palette) {
       animation: cellPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes cellPop {
-      0%   { opacity: 0; transform: scale(0.2); }
-      5%   { opacity: 1; transform: scale(1); }
-      42%  { opacity: 1; transform: scale(1); }
-      46%  { opacity: 0.35; transform: scale(0.85); }
-      50%  { opacity: 1; transform: scale(1.08); }
-      54%  { opacity: 1; transform: scale(1); }
-      84%  { opacity: 1; transform: scale(1); }
-      90%  { opacity: 0; transform: scale(0.2); }
-      100% { opacity: 0; transform: scale(0.2); }
+      0%   { opacity: 0; transform: scale(0.35); }
+      6%   { opacity: 1; transform: scale(1); }
+      86%  { opacity: 1; transform: scale(1); }
+      92%  { opacity: 0; transform: scale(0.35); }
+      100% { opacity: 0; transform: scale(0.35); }
     }
     .leg { animation: legPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
     @keyframes legPop {
@@ -1646,7 +1556,7 @@ async function renderProjectCard(project, index, mode, palette) {
   const tags = (project.tags || []).slice(0, 3);
   const lang = project.language || 'Code';
   const langColor = LANG_DOT_COLORS[lang] || palette.squares[3];
-  const hudTag = `REPO::0${index + 1}`;
+  const hudTag = project.badge || (project.private ? 'PRIVATE' : `REPO::0${index + 1}`);
   const cyan = palette.accentCyan || '#00F0FF';
 
   const textUsed = [hudTag, project.name, descLines.join(' '), lang, ...tags].join(' ');
@@ -1680,20 +1590,20 @@ async function renderProjectCard(project, index, mode, palette) {
     }
     .el { animation: elIn 11s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
     @keyframes elIn {
-      0%   { opacity: 0; transform: translateY(22px); }
+      0%   { opacity: 0; transform: translateY(10px); }
       8%   { opacity: 1; transform: translateY(0); }
-      84%  { opacity: 1; transform: translateY(0); }
-      91%  { opacity: 0; transform: translateY(-8px); }
-      100% { opacity: 0; transform: translateY(22px); }
+      86%  { opacity: 1; transform: translateY(0); }
+      93%  { opacity: 0; transform: translateY(-4px); }
+      100% { opacity: 0; transform: translateY(10px); }
     }
     .top-bar {
-      animation: barSweep 4.8s ease-in-out infinite;
-      animation-delay: ${(index * 0.6).toFixed(2)}s;
+      animation: barSweep 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      animation-delay: ${(index * 1.1).toFixed(2)}s;
     }
     @keyframes barSweep {
       0%   { transform: translateX(-140px); opacity: 0; }
-      20%  { opacity: 0.9; }
-      80%  { opacity: 0.9; }
+      15%  { opacity: 0.45; }
+      85%  { opacity: 0.45; }
       100% { transform: translateX(${W + 60}px); opacity: 0; }
     }
   `;
@@ -1870,14 +1780,15 @@ function pictureTag(name, alt, width) {
 }
 
 function buildReadme(config) {
-  const projects = (config.projects || []).slice(0, 4);
+  const projects = config.projects || [];
   const links = (config.links || []).slice(0, 4);
 
   const projectRows = [];
   for (let i = 0; i < projects.length; i += 2) {
     const pair = projects.slice(i, i + 2).map((p, off) => {
       const idx = i + off;
-      return `<a href="${escapeXml(p.url)}">${pictureTag(`project-${idx}`, `${p.name}: ${p.description}`, '49%')}</a>`;
+      const pic = pictureTag(`project-${idx}`, `${p.name}: ${p.description}`, '49%');
+      return p.url ? `<a href="${escapeXml(p.url)}">${pic}</a>` : pic;
     });
     projectRows.push(`<p align="center">\n  ${pair.join(' ')}\n</p>`);
   }
@@ -1962,9 +1873,10 @@ async function main() {
       ['streak', renderStreakCard(githubData, mode, palette)],
       ['projects-heading', renderProjectsHeadingCard(mode, palette)],
       ['footer', renderFooterCard(mode, palette)],
-      ...(config.projects || [])
-        .slice(0, 4)
-        .map((p, idx) => [`project-${idx}`, renderProjectCard(p, idx, mode, palette)]),
+      ...(config.projects || []).map((p, idx) => [
+        `project-${idx}`,
+        renderProjectCard(p, idx, mode, palette),
+      ]),
       ...(config.links || [])
         .slice(0, 4)
         .map((l, idx) => [`link-${idx}`, renderLinkCard(l, idx, mode, palette)]),

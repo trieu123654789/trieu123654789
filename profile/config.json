@@ -48,6 +48,24 @@
   ],
   "projects": [
     {
+      "name": "BaoTangQuanKhu9",
+      "url": "",
+      "private": true,
+      "badge": "PRIVATE",
+      "description": "Offline-first 4K Kiosk & Web digital exhibition for Military Region 9 Museum.",
+      "language": "TypeScript",
+      "tags": ["react", "nodejs", "docker"]
+    },
+    {
+      "name": "CanhBaoThienTai",
+      "url": "https://canhbaothientai.tech/",
+      "private": true,
+      "badge": "LIVE · PRIVATE",
+      "description": "Natural disaster early-warning web app for Phong Nam Commune, Can Tho City.",
+      "language": "TypeScript",
+      "tags": ["civic-tech", "alert", "web"]
+    },
+    {
       "name": "simpleBEEBLOOM",
       "url": "https://github.com/trieu123654789/simpleBEEBLOOM",
       "description": "Meta Quest VR game where players experience life as a bee, built with Unity & GAMA.",
