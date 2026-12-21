@@ -113,18 +113,25 @@
       90%  { opacity: 1; }
       100% { transform: translateY(366px); opacity: 0; }
     }
+    .cyber-grid-drift {
+      animation: gridDrift 4.5s linear infinite;
+    }
+    @keyframes gridDrift {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(24px); }
+    }
     .rail-flow-l {
-      animation: railDrop 3.6s linear infinite;
+      animation: railDrop 2.6s linear infinite;
       animation-delay: 0.40s;
     }
     .rail-flow-r {
-      animation: railDrop 4.2s linear infinite;
-      animation-delay: 1.50s;
+      animation: railDrop 3.1s linear infinite;
+      animation-delay: 1.30s;
     }
     @keyframes railDrop {
       0%   { transform: translateY(-82px); opacity: 0; }
-      15%  { opacity: 1; }
-      85%  { opacity: 1; }
+      12%  { opacity: 1; }
+      88%  { opacity: 1; }
       100% { transform: translateY(348px); opacity: 0; }
     }
     .cursor-blink {
@@ -160,11 +167,14 @@
       animation: rowPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes rowPop {
-      0%   { opacity: 0; transform: translateY(14px); }
+      0%   { opacity: 0; transform: translateY(24px); }
       8%   { opacity: 1; transform: translateY(0); }
+      44%  { opacity: 1; transform: translateX(0); }
+      47%  { opacity: 0.55; transform: translateX(4px); }
+      50%  { opacity: 1; transform: translateX(0); }
       84%  { opacity: 1; transform: translateY(0); }
-      91%  { opacity: 0; transform: translateY(-6px); }
-      100% { opacity: 0; transform: translateY(14px); }
+      91%  { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 0; transform: translateY(24px); }
     }
   
     @media (prefers-reduced-motion: reduce) {
@@ -174,11 +184,11 @@
   </style>
   <rect class="card-bg" x="0.8" y="0.8" width="1278.4" height="336.4" rx="18"/>
   <g clip-path="url(#cardClip)">
-    <rect x="0" y="0" width="1280" height="338" fill="url(#cyberGrid)"/>
+    <rect class="cyber-grid-drift" x="0" y="-24" width="1280" height="386" fill="url(#cyberGrid)"/>
     <rect x="0" y="0" width="1280" height="338" fill="url(#ambientGlow)"/>
-    <rect class="cyber-scan" x="0" y="0" width="1280" height="48" fill="url(#scanGrad)"/>
-    <rect class="rail-flow-l" x="1.5" y="0" width="2.4" height="72" rx="1.2" fill="url(#railPulseL)"/>
-    <rect class="rail-flow-r" x="1276.1" y="0" width="2.4" height="72" rx="1.2" fill="url(#railPulseR)"/>
+    <rect class="cyber-scan" x="0" y="0" width="1280" height="52" fill="url(#scanGrad)"/>
+    <rect class="rail-flow-l" x="1.5" y="0" width="3" height="72" rx="1.5" fill="url(#railPulseL)" filter="url(#softGlow)"/>
+    <rect class="rail-flow-r" x="1275.5" y="0" width="3" height="72" rx="1.5" fill="url(#railPulseR)" filter="url(#softGlow)"/>
   </g>
   <rect class="cyber-border-flash" x="0.8" y="0.8" width="1278.4" height="336.4" rx="18"/>
   <path d="M 20 8 L 8 8 L 8 20" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>

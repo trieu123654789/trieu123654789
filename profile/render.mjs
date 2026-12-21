@@ -372,18 +372,25 @@ function wrapSvg({
       90%  { opacity: 1; }
       100% { transform: translateY(${height + 28}px); opacity: 0; }
     }
+    .cyber-grid-drift {
+      animation: gridDrift 4.5s linear infinite;
+    }
+    @keyframes gridDrift {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(24px); }
+    }
     .rail-flow-l {
-      animation: railDrop 3.6s linear infinite;
+      animation: railDrop 2.6s linear infinite;
       animation-delay: ${d}s;
     }
     .rail-flow-r {
-      animation: railDrop 4.2s linear infinite;
-      animation-delay: ${(phaseDelay + 1.1).toFixed(2)}s;
+      animation: railDrop 3.1s linear infinite;
+      animation-delay: ${(phaseDelay + 0.9).toFixed(2)}s;
     }
     @keyframes railDrop {
       0%   { transform: translateY(-${railH + 10}px); opacity: 0; }
-      15%  { opacity: 1; }
-      85%  { opacity: 1; }
+      12%  { opacity: 1; }
+      88%  { opacity: 1; }
       100% { transform: translateY(${height + 10}px); opacity: 0; }
     }
     .cursor-blink {
@@ -401,11 +408,11 @@ function wrapSvg({
   </style>
   <rect class="card-bg" x="0.8" y="0.8" width="${width - 1.6}" height="${height - 1.6}" rx="18"/>
   <g clip-path="url(#cardClip)">
-    <rect x="0" y="0" width="${width}" height="${height}" fill="url(#cyberGrid)"/>
+    <rect class="cyber-grid-drift" x="0" y="-24" width="${width}" height="${height + 48}" fill="url(#cyberGrid)"/>
     <rect x="0" y="0" width="${width}" height="${height}" fill="url(#ambientGlow)"/>
-    <rect class="cyber-scan" x="0" y="0" width="${width}" height="48" fill="url(#scanGrad)"/>
-    <rect class="rail-flow-l" x="1.5" y="0" width="2.4" height="${railH}" rx="1.2" fill="url(#railPulseL)"/>
-    <rect class="rail-flow-r" x="${width - 3.9}" y="0" width="2.4" height="${railH}" rx="1.2" fill="url(#railPulseR)"/>
+    <rect class="cyber-scan" x="0" y="0" width="${width}" height="52" fill="url(#scanGrad)"/>
+    <rect class="rail-flow-l" x="1.5" y="0" width="3" height="${railH}" rx="1.5" fill="url(#railPulseL)" filter="url(#softGlow)"/>
+    <rect class="rail-flow-r" x="${width - 4.5}" y="0" width="3" height="${railH}" rx="1.5" fill="url(#railPulseR)" filter="url(#softGlow)"/>
   </g>
   <rect class="cyber-border-flash" x="0.8" y="0.8" width="${width - 1.6}" height="${height - 1.6}" rx="18"/>
   <path d="M 20 8 L 8 8 L 8 20" fill="none" stroke="${cyan}" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
@@ -762,7 +769,7 @@ async function renderHeaderCard(config, portraitGrid, mode, palette) {
           typeof cellVal === 'string'
             ? cellVal
             : shades7[useDarkMap ? cellVal : 6 - cellVal];
-        const delay = ((r * 0.026) + (c * 0.008)).toFixed(2);
+        const delay = ((c / 39) * 1.45 + (r * 0.004)).toFixed(2);
         portraitRects.push(
           `<rect class="px" x="${x}" y="${y}" width="${pSize}" height="${pSize}" rx="1.6" fill="${fill}" style="animation-delay:${delay}s"/>`
         );
@@ -856,23 +863,32 @@ async function renderHeaderCard(config, portraitGrid, mode, palette) {
     .px {
       transform-box: fill-box;
       transform-origin: center;
-      animation: pxPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: pxBlinkWave 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
-    @keyframes pxPop {
-      0%   { opacity: 0; transform: translateY(-6px) scale(0.3); }
-      6%   { opacity: 1; transform: translateY(0) scale(1); }
-      84%  { opacity: 1; transform: translateY(0) scale(1); }
-      90%  { opacity: 0; transform: translateY(4px) scale(0.3); }
-      100% { opacity: 0; transform: translateY(-6px) scale(0.3); }
+    @keyframes pxBlinkWave {
+      0%    { opacity: 0; transform: scale(0.25); }
+      5%    { opacity: 1; transform: scale(1.12); }
+      9%    { opacity: 1; transform: scale(1); }
+      28%   { opacity: 1; transform: scale(1); }
+      31%   { opacity: 0.18; transform: scale(0.86); }
+      34%   { opacity: 1; transform: scale(1.12); }
+      38%   { opacity: 1; transform: scale(1); }
+      58%   { opacity: 1; transform: scale(1); }
+      61%   { opacity: 0.18; transform: scale(0.86); }
+      64%   { opacity: 1; transform: scale(1.12); }
+      68%   { opacity: 1; transform: scale(1); }
+      84%   { opacity: 1; transform: scale(1); }
+      90%   { opacity: 0; transform: scale(0.25); }
+      100%  { opacity: 0; transform: scale(0.25); }
     }
     .holo-beam {
-      animation: holoSweep 4.6s ease-in-out infinite;
+      animation: holoSweepLR 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
-    @keyframes holoSweep {
-      0%   { transform: translateY(22px); opacity: 0; }
-      12%  { opacity: 0.75; }
-      88%  { opacity: 0.75; }
-      100% { transform: translateY(436px); opacity: 0; }
+    @keyframes holoSweepLR {
+      0%   { transform: translateX(${pX}px); opacity: 0; }
+      10%  { opacity: 0.85; }
+      88%  { opacity: 0.85; }
+      100% { transform: translateX(${(pX + 40 * pCell - 6).toFixed(1)}px); opacity: 0; }
     }
     .bg-sq { animation: bgFade 12s ease-in-out infinite; }
     @keyframes bgFade {
@@ -920,7 +936,7 @@ async function renderHeaderCard(config, portraitGrid, mode, palette) {
 
   const body = `
     <g>${portraitRects.join('')}</g>
-    <rect class="holo-beam" x="${pX}" y="0" width="${(40 * pCell).toFixed(1)}" height="4" rx="2" fill="${cyan}" filter="url(#neonGlow)"/>
+    <rect class="holo-beam" x="0" y="${pY}" width="5" height="${(40 * pCell).toFixed(1)}" rx="2.5" fill="${cyan}" filter="url(#neonGlow)"/>
     <g class="glitch-ghost">${glitchGhostRects.join('')}</g>
     <g>${nameGridRects.join('')}</g>
     ${roleSvg}
@@ -1025,11 +1041,14 @@ async function renderAboutCard(config, mode, palette) {
       animation: rowPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes rowPop {
-      0%   { opacity: 0; transform: translateY(14px); }
+      0%   { opacity: 0; transform: translateY(24px); }
       8%   { opacity: 1; transform: translateY(0); }
+      44%  { opacity: 1; transform: translateX(0); }
+      47%  { opacity: 0.55; transform: translateX(4px); }
+      50%  { opacity: 1; transform: translateX(0); }
       84%  { opacity: 1; transform: translateY(0); }
-      91%  { opacity: 0; transform: translateY(-6px); }
-      100% { opacity: 0; transform: translateY(14px); }
+      91%  { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 0; transform: translateY(24px); }
     }
   `;
 
@@ -1104,20 +1123,20 @@ async function renderStackCard(config, mode, palette) {
       animation: tileFlip 13s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes tileFlip {
-      0%   { opacity: 0; transform: translateY(14px) scaleX(0.08); }
+      0%   { opacity: 0; transform: translateY(26px) scaleX(0.08); }
       7%   { opacity: 1; transform: translateY(0) scaleX(1); }
       84%  { opacity: 1; transform: translateY(0) scaleX(1); }
-      91%  { opacity: 0; transform: translateY(-6px) scaleX(0.08); }
-      100% { opacity: 0; transform: translateY(14px) scaleX(0.08); }
+      91%  { opacity: 0; transform: translateY(-10px) scaleX(0.08); }
+      100% { opacity: 0; transform: translateY(26px) scaleX(0.08); }
     }
     .tile-glow {
       opacity: 0;
-      animation: tileWave 4.8s ease-in-out infinite;
+      animation: tileWave 3.6s ease-in-out infinite;
     }
     @keyframes tileWave {
       0%, 100% { opacity: 0; }
-      12%      { opacity: 0.85; }
-      28%      { opacity: 0; }
+      14%      { opacity: 0.95; }
+      30%      { opacity: 0; }
     }
   `;
 
@@ -1223,11 +1242,14 @@ async function renderStatsCard(data, mode, palette) {
       animation: dropBlock 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes dropBlock {
-      0%   { opacity: 0; transform: translateY(-24px); }
-      6%   { opacity: 1; transform: translateY(0); }
+      0%   { opacity: 0; transform: translateY(-32px) scale(0.85); }
+      6%   { opacity: 1; transform: translateY(0) scale(1); }
+      46%  { opacity: 1; }
+      50%  { opacity: 0.55; }
+      54%  { opacity: 1; }
       84%  { opacity: 1; transform: translateY(0); }
-      91%  { opacity: 0; transform: translateY(10px); }
-      100% { opacity: 0; transform: translateY(-24px); }
+      91%  { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 0; transform: translateY(-32px) scale(0.85); }
     }
     .val { animation: valPop 12s ease-out infinite; }
     @keyframes valPop {
@@ -1348,6 +1370,10 @@ async function renderLanguagesCard(data, mode, palette) {
     @keyframes cellPop {
       0%   { opacity: 0; transform: scale(0.2); }
       5%   { opacity: 1; transform: scale(1); }
+      42%  { opacity: 1; transform: scale(1); }
+      46%  { opacity: 0.35; transform: scale(0.85); }
+      50%  { opacity: 1; transform: scale(1.08); }
+      54%  { opacity: 1; transform: scale(1); }
       84%  { opacity: 1; transform: scale(1); }
       90%  { opacity: 0; transform: scale(0.2); }
       100% { opacity: 0; transform: scale(0.2); }
@@ -1654,11 +1680,11 @@ async function renderProjectCard(project, index, mode, palette) {
     }
     .el { animation: elIn 11s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
     @keyframes elIn {
-      0%   { opacity: 0; transform: translateY(12px); }
+      0%   { opacity: 0; transform: translateY(22px); }
       8%   { opacity: 1; transform: translateY(0); }
       84%  { opacity: 1; transform: translateY(0); }
-      91%  { opacity: 0; transform: translateY(-4px); }
-      100% { opacity: 0; transform: translateY(12px); }
+      91%  { opacity: 0; transform: translateY(-8px); }
+      100% { opacity: 0; transform: translateY(22px); }
     }
     .top-bar {
       animation: barSweep 4.8s ease-in-out infinite;

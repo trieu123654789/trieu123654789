@@ -113,18 +113,25 @@
       90%  { opacity: 1; }
       100% { transform: translateY(120px); opacity: 0; }
     }
+    .cyber-grid-drift {
+      animation: gridDrift 4.5s linear infinite;
+    }
+    @keyframes gridDrift {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(24px); }
+    }
     .rail-flow-l {
-      animation: railDrop 3.6s linear infinite;
+      animation: railDrop 2.6s linear infinite;
       animation-delay: 3.10s;
     }
     .rail-flow-r {
-      animation: railDrop 4.2s linear infinite;
-      animation-delay: 4.20s;
+      animation: railDrop 3.1s linear infinite;
+      animation-delay: 4.00s;
     }
     @keyframes railDrop {
       0%   { transform: translateY(-36px); opacity: 0; }
-      15%  { opacity: 1; }
-      85%  { opacity: 1; }
+      12%  { opacity: 1; }
+      88%  { opacity: 1; }
       100% { transform: translateY(102px); opacity: 0; }
     }
     .cursor-blink {
@@ -155,11 +162,11 @@
   </style>
   <rect class="card-bg" x="0.8" y="0.8" width="298.4" height="90.4" rx="18"/>
   <g clip-path="url(#cardClip)">
-    <rect x="0" y="0" width="300" height="92" fill="url(#cyberGrid)"/>
+    <rect class="cyber-grid-drift" x="0" y="-24" width="300" height="140" fill="url(#cyberGrid)"/>
     <rect x="0" y="0" width="300" height="92" fill="url(#ambientGlow)"/>
-    <rect class="cyber-scan" x="0" y="0" width="300" height="48" fill="url(#scanGrad)"/>
-    <rect class="rail-flow-l" x="1.5" y="0" width="2.4" height="26" rx="1.2" fill="url(#railPulseL)"/>
-    <rect class="rail-flow-r" x="296.1" y="0" width="2.4" height="26" rx="1.2" fill="url(#railPulseR)"/>
+    <rect class="cyber-scan" x="0" y="0" width="300" height="52" fill="url(#scanGrad)"/>
+    <rect class="rail-flow-l" x="1.5" y="0" width="3" height="26" rx="1.5" fill="url(#railPulseL)" filter="url(#softGlow)"/>
+    <rect class="rail-flow-r" x="295.5" y="0" width="3" height="26" rx="1.5" fill="url(#railPulseR)" filter="url(#softGlow)"/>
   </g>
   <rect class="cyber-border-flash" x="0.8" y="0.8" width="298.4" height="90.4" rx="18"/>
   <path d="M 20 8 L 8 8 L 8 20" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
