@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="282" viewBox="0 0 1280 282" role="img" aria-label="About — git log --graph">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="338" viewBox="0 0 1280 338" role="img" aria-label="About — git log --graph">
   <title>About — git log --graph</title>
   <defs>
     <clipPath id="cardClip">
-      <rect x="1.5" y="1.5" width="1277" height="279" rx="18"/>
+      <rect x="1.5" y="1.5" width="1277" height="335" rx="18"/>
     </clipPath>
     <pattern id="cyberGrid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#00F0FF" stroke-opacity="0.045" stroke-width="0.7"/>
@@ -111,7 +111,7 @@
       0%   { transform: translateY(-56px); opacity: 0; }
       8%   { opacity: 1; }
       90%  { opacity: 1; }
-      100% { transform: translateY(310px); opacity: 0; }
+      100% { transform: translateY(366px); opacity: 0; }
     }
     .rail-flow-l {
       animation: railDrop 3.6s linear infinite;
@@ -125,7 +125,7 @@
       0%   { transform: translateY(-82px); opacity: 0; }
       15%  { opacity: 1; }
       85%  { opacity: 1; }
-      100% { transform: translateY(292px); opacity: 0; }
+      100% { transform: translateY(348px); opacity: 0; }
     }
     .cursor-blink {
       animation: curBlink 1.1s steps(2, end) infinite;
@@ -136,16 +136,16 @@
     }
     
     .branch-line {
-      stroke-dasharray: 132;
+      stroke-dasharray: 162;
       stroke-dashoffset: 0;
       animation: drawBranch 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     @keyframes drawBranch {
-      0%   { stroke-dashoffset: 132; }
+      0%   { stroke-dashoffset: 162; }
       18%  { stroke-dashoffset: 0; }
       84%  { stroke-dashoffset: 0; }
-      92%  { stroke-dashoffset: 132; }
-      100% { stroke-dashoffset: 132; }
+      92%  { stroke-dashoffset: 162; }
+      100% { stroke-dashoffset: 162; }
     }
     .branch-pulse {
       animation: pulseDown 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
@@ -154,7 +154,7 @@
       0%   { transform: translateY(0); opacity: 0; }
       12%  { opacity: 1; }
       85%  { opacity: 1; }
-      100% { transform: translateY(132px); opacity: 0; }
+      100% { transform: translateY(162px); opacity: 0; }
     }
     .commit-row {
       animation: rowPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
@@ -172,56 +172,56 @@
       .cyber-scan, .cyber-border-flash, .rail-flow-l, .rail-flow-r { opacity: 0 !important; }
     }
   </style>
-  <rect class="card-bg" x="0.8" y="0.8" width="1278.4" height="280.4" rx="18"/>
+  <rect class="card-bg" x="0.8" y="0.8" width="1278.4" height="336.4" rx="18"/>
   <g clip-path="url(#cardClip)">
-    <rect x="0" y="0" width="1280" height="282" fill="url(#cyberGrid)"/>
-    <rect x="0" y="0" width="1280" height="282" fill="url(#ambientGlow)"/>
+    <rect x="0" y="0" width="1280" height="338" fill="url(#cyberGrid)"/>
+    <rect x="0" y="0" width="1280" height="338" fill="url(#ambientGlow)"/>
     <rect class="cyber-scan" x="0" y="0" width="1280" height="48" fill="url(#scanGrad)"/>
     <rect class="rail-flow-l" x="1.5" y="0" width="2.4" height="72" rx="1.2" fill="url(#railPulseL)"/>
     <rect class="rail-flow-r" x="1276.1" y="0" width="2.4" height="72" rx="1.2" fill="url(#railPulseR)"/>
   </g>
-  <rect class="cyber-border-flash" x="0.8" y="0.8" width="1278.4" height="280.4" rx="18"/>
+  <rect class="cyber-border-flash" x="0.8" y="0.8" width="1278.4" height="336.4" rx="18"/>
   <path d="M 20 8 L 8 8 L 8 20" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
   <path d="M 1260 8 L 1272 8 L 1272 20" fill="none" stroke="#FF1E46" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 20 274 L 8 274 L 8 262" fill="none" stroke="#FF1E46" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 1260 274 L 1272 274 L 1272 262" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+  <path d="M 20 330 L 8 330 L 8 318" fill="none" stroke="#FF1E46" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+  <path d="M 1260 330 L 1272 330 L 1272 318" fill="none" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
   <rect class="cyber-led" x="1256" y="14" width="6" height="6" rx="1.5" fill="#00F0FF" filter="url(#softGlow)"/>
   <text x="1246" y="20" text-anchor="end" font-size="10" font-weight="700" letter-spacing="1.2" fill="#00F0FF" opacity="0.72">LOG::SYNC</text>
   
-    <text class="cyber-cmd" x="38" y="46" font-size="20" font-weight="700" fill="#F8F4F8">$ git log --graph</text>
-    <line class="branch-line" x1="46" y1="92" x2="46" y2="224" stroke="#A80E38" stroke-width="2.5" stroke-linecap="round"/>
-    <rect class="branch-pulse" x="43" y="86" width="6" height="18" rx="3" fill="#00F0FF" filter="url(#neonGlow)"/>
+    <text class="cyber-cmd" x="36" y="50" font-size="24" font-weight="700" fill="#F8F4F8">$ git log --graph</text>
+    <line class="branch-line" x1="46" y1="104" x2="46" y2="266" stroke="#A80E38" stroke-width="2.5" stroke-linecap="round"/>
+    <rect class="branch-pulse" x="43" y="98" width="6" height="18" rx="3" fill="#00F0FF" filter="url(#neonGlow)"/>
     
       <g class="commit-row" style="animation-delay:0.18s">
-        <rect x="39" y="85" width="14" height="14" rx="2.5" fill="#00F0FF" filter="url(#softGlow)"/>
-        <text x="72" y="97" font-size="16" font-weight="700" fill="#FF1E46">7d61795</text>
-        <text x="168" y="97" font-size="16" font-weight="700" fill="#00F0FF" filter="url(#softGlow)">(HEAD -&gt; main)</text>
-        <text x="336" y="97" font-size="16" font-weight="400" fill="#F8F4F8">feat: building animated SVG GitHub profile cards</text>
-        <text x="1242" y="97" text-anchor="end" font-size="15" font-weight="400" fill="#9A8B9A">today</text>
+        <rect x="38" y="96" width="16" height="16" rx="3" fill="#00F0FF" filter="url(#softGlow)"/>
+        <text x="76" y="110" font-size="18.5" font-weight="700" fill="#FF1E46">7d61795</text>
+        <text x="182" y="110" font-size="18.5" font-weight="700" fill="#00F0FF" filter="url(#softGlow)">(HEAD -&gt; main)</text>
+        <text x="372" y="110" font-size="18.5" font-weight="400" fill="#F8F4F8">feat: building animated SVG GitHub profile cards</text>
+        <text x="1244" y="110" text-anchor="end" font-size="17" font-weight="400" fill="#9A8B9A">today</text>
       </g>
 
       <g class="commit-row" style="animation-delay:0.46s">
-        <rect x="39" y="129" width="14" height="14" rx="2.5" fill="#FF1E46" filter="url(#softGlow)"/>
-        <text x="72" y="141" font-size="16" font-weight="700" fill="#FF1E46">a958b27</text>
+        <rect x="38" y="150" width="16" height="16" rx="3" fill="#FF1E46" filter="url(#softGlow)"/>
+        <text x="76" y="164" font-size="18.5" font-weight="700" fill="#FF1E46">a958b27</text>
         
-        <text x="168" y="141" font-size="16" font-weight="400" fill="#F8F4F8">docs: learning Unity XR &amp; Meta Quest VR workflows</text>
-        <text x="1242" y="141" text-anchor="end" font-size="15" font-weight="400" fill="#9A8B9A">this week</text>
+        <text x="182" y="164" font-size="18.5" font-weight="400" fill="#F8F4F8">docs: learning Unity XR &amp; Meta Quest VR workflows</text>
+        <text x="1244" y="164" text-anchor="end" font-size="17" font-weight="400" fill="#9A8B9A">this week</text>
       </g>
 
       <g class="commit-row" style="animation-delay:0.74s">
-        <rect x="39" y="173" width="14" height="14" rx="2.5" fill="#FF1E46" filter="url(#softGlow)"/>
-        <text x="72" y="185" font-size="16" font-weight="700" fill="#FF1E46">d238ef2</text>
+        <rect x="38" y="204" width="16" height="16" rx="3" fill="#FF1E46" filter="url(#softGlow)"/>
+        <text x="76" y="218" font-size="18.5" font-weight="700" fill="#FF1E46">d238ef2</text>
         
-        <text x="168" y="185" font-size="16" font-weight="400" fill="#F8F4F8">ship: Let It Bee VR game with Unity &amp; GAMA toolchain</text>
-        <text x="1242" y="185" text-anchor="end" font-size="15" font-weight="400" fill="#9A8B9A">last month</text>
+        <text x="182" y="218" font-size="18.5" font-weight="400" fill="#F8F4F8">ship: Let It Bee VR game with Unity &amp; GAMA toolchain</text>
+        <text x="1244" y="218" text-anchor="end" font-size="17" font-weight="400" fill="#9A8B9A">last month</text>
       </g>
 
       <g class="commit-row" style="animation-delay:1.02s">
-        <rect x="39" y="217" width="14" height="14" rx="2.5" fill="#FF1E46" filter="url(#softGlow)"/>
-        <text x="72" y="229" font-size="16" font-weight="700" fill="#FF1E46">be75471</text>
+        <rect x="38" y="258" width="16" height="16" rx="3" fill="#FF1E46" filter="url(#softGlow)"/>
+        <text x="76" y="272" font-size="18.5" font-weight="700" fill="#FF1E46">be75471</text>
         
-        <text x="168" y="229" font-size="16" font-weight="400" fill="#F8F4F8">init: started shipping full-stack web &amp; game projects</text>
-        <text x="1242" y="229" text-anchor="end" font-size="15" font-weight="400" fill="#9A8B9A">2024</text>
+        <text x="182" y="272" font-size="18.5" font-weight="400" fill="#F8F4F8">init: started shipping full-stack web &amp; game projects</text>
+        <text x="1244" y="272" text-anchor="end" font-size="17" font-weight="400" fill="#9A8B9A">2024</text>
       </g>
   
 </svg>
