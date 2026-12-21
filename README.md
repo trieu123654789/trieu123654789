@@ -1,16 +1,39 @@
-## Hi there 👋
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img src="profile/cards/header-light.svg" alt="TRIEU — Full-stack &amp; VR developer building interactive web apps and games" width="100%"></picture>
+</p>
 
-<!--
-**trieu123654789/trieu123654789** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img src="profile/cards/about-light.svg" alt="About timeline styled as git log --graph" width="100%"></picture>
+</p>
 
-Here are some ideas to get you started:
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img src="profile/cards/stack-light.svg" alt="Tech stack tools and logos" width="100%"></picture>
+</p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img src="profile/cards/stats-light.svg" alt="GitHub stats towers for commits, PRs, issues, stars, and repos" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img src="profile/cards/languages-light.svg" alt="Top languages 10x10 percentage grid" width="49%"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img src="profile/cards/streak-light.svg" alt="Full year contribution graph and streak stats" width="100%"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-heading-light.svg"><img src="profile/cards/projects-heading-light.svg" alt="Featured projects heading" width="100%"></picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/trieu123654789/simpleBEEBLOOM"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-0-light.svg"><img src="profile/cards/project-0-light.svg" alt="simpleBEEBLOOM: Meta Quest VR game where players experience life as a bee, built with Unity &amp; GAMA." width="49%"></picture></a> <a href="https://github.com/trieu123654789/nestmart"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img src="profile/cards/project-1-light.svg" alt="nestmart: Full-stack e-commerce storefront and inventory platform built with Java." width="49%"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/trieu123654789/labmanagement"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img src="profile/cards/project-2-light.svg" alt="labmanagement: Lab equipment scheduling and resource tracking system for teams." width="49%"></picture></a> <a href="https://github.com/trieu123654789/OnlineHelpDesk"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img src="profile/cards/project-3-light.svg" alt="OnlineHelpDesk: Support ticket portal for tracking and resolving user requests in real time." width="49%"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://instagram.com/trieu123654789"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-0-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-0-light.svg"><img src="profile/cards/link-0-light.svg" alt="Instagram (@trieu123654789)" width="23%"></picture></a> <a href="https://github.com/trieu123654789"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg"><img src="profile/cards/link-1-light.svg" alt="GitHub (trieu123654789)" width="23%"></picture></a> <a href="https://linkedin.com/in/trieu123654789"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img src="profile/cards/link-2-light.svg" alt="LinkedIn (in/trieu123654789)" width="23%"></picture></a> <a href="mailto:trieu@example.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg"><img src="profile/cards/link-3-light.svg" alt="Email (trieu@example.com)" width="23%"></picture></a>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg"><img src="profile/cards/footer-light.svg" alt="git push origin main — Everything up-to-date" width="100%"></picture>
+</p>

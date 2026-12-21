@@ -1,0 +1,120 @@
+{
+  "username": "trieu123654789",
+  "shortName": "TRIEU",
+  "role": "Full-stack & VR developer building interactive web apps and games",
+  "location": "Ho Chi Minh City, Vietnam",
+  "photo": "profile/avatar.jpg",
+  "photoCrop": {
+    "centerX": 0.54,
+    "centerY": 0.34,
+    "size": 0.46
+  },
+  "about": [
+    {
+      "message": "feat: building animated SVG GitHub profile cards",
+      "date": "today"
+    },
+    {
+      "message": "docs: learning Unity XR & Meta Quest VR workflows",
+      "date": "this week"
+    },
+    {
+      "message": "ship: Let It Bee VR game with Unity & GAMA toolchain",
+      "date": "last month"
+    },
+    {
+      "message": "init: started shipping full-stack web & game projects",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "React", "icon": "react" },
+    { "name": "HTML5", "icon": "html5" },
+    { "name": "CSS3", "icon": "css" },
+    { "name": "Java", "icon": "java" },
+    { "name": "C#", "icon": "csharp" },
+    { "name": "Unity", "icon": "unity" },
+    { "name": "MySQL", "icon": "mysql" },
+    { "name": "MongoDB", "icon": "mongodb" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub", "icon": "github" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Figma", "icon": "figma" }
+  ],
+  "projects": [
+    {
+      "name": "simpleBEEBLOOM",
+      "url": "https://github.com/trieu123654789/simpleBEEBLOOM",
+      "description": "Meta Quest VR game where players experience life as a bee, built with Unity & GAMA.",
+      "language": "C#",
+      "tags": ["unity", "vr", "meta-quest"]
+    },
+    {
+      "name": "nestmart",
+      "url": "https://github.com/trieu123654789/nestmart",
+      "description": "Full-stack e-commerce storefront and inventory platform built with Java.",
+      "language": "Java",
+      "tags": ["java", "ecommerce", "web"]
+    },
+    {
+      "name": "labmanagement",
+      "url": "https://github.com/trieu123654789/labmanagement",
+      "description": "Lab equipment scheduling and resource tracking system for teams.",
+      "language": "Java",
+      "tags": ["java", "scheduling", "backend"]
+    },
+    {
+      "name": "OnlineHelpDesk",
+      "url": "https://github.com/trieu123654789/OnlineHelpDesk",
+      "description": "Support ticket portal for tracking and resolving user requests in real time.",
+      "language": "JavaScript",
+      "tags": ["javascript", "helpdesk", "fullstack"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@trieu123654789",
+      "url": "https://instagram.com/trieu123654789",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "trieu123654789",
+      "url": "https://github.com/trieu123654789",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "in/trieu123654789",
+      "url": "https://linkedin.com/in/trieu123654789",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "trieu@example.com",
+      "url": "mailto:trieu@example.com",
+      "icon": "mail"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
