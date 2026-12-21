@@ -423,37 +423,35 @@ function wrapSvg({
 `;
 }
 
-async function buildPortraitGrid(photoPath, cropCfg) {
+async function buildPortraitGrid(photoPath, cropCfg, colorMode = 'mono') {
   const gridSize = 40;
-  const hiSize = 160; // Segment at 4x resolution to eliminate anti-aliased edge halos
+  const hiSize = 160;
   const absPath = path.resolve(ROOT_DIR, photoPath);
   const meta = await sharp(absPath).metadata();
   const imgW = meta.width;
   const imgH = meta.height;
 
-  const side = Math.min(imgW, imgH, Math.round(imgW * (cropCfg?.size ?? 0.35)));
+  const side = Math.min(imgW, imgH, Math.round(Math.min(imgW, imgH) * (cropCfg?.size ?? 0.92)));
   const left = Math.max(
     0,
-    Math.min(imgW - side, Math.round(imgW * (cropCfg?.centerX ?? 0.545) - side / 2))
+    Math.min(imgW - side, Math.round(imgW * (cropCfg?.centerX ?? 0.5) - side / 2))
   );
   const top = Math.max(
     0,
-    Math.min(imgH - side, Math.round(imgH * (cropCfg?.centerY ?? 0.33) - side / 2))
+    Math.min(imgH - side, Math.round(imgH * (cropCfg?.centerY ?? 0.48) - side / 2))
   );
 
-  // Extract high-res crop with gentle sharpening for crisp glasses/eyes/facial features
   const { data: hi } = await sharp(absPath)
     .extract({ left, top, width: side, height: side })
     .resize(hiSize, hiSize, { kernel: 'lanczos3' })
-    .sharpen({ sigma: 1.0 })
+    .sharpen({ sigma: 0.9 })
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
 
-  // Estimate plain wall color from top border and upper sides
   const borderSamples = [];
   for (let x = 0; x < hiSize; x++) borderSamples.push(x);
-  for (let y = 1; y < Math.floor(hiSize * 0.65); y++) {
+  for (let y = 1; y < Math.floor(hiSize * 0.6); y++) {
     borderSamples.push(y * hiSize);
     borderSamples.push(y * hiSize + (hiSize - 1));
   }
@@ -468,8 +466,8 @@ async function buildPortraitGrid(photoPath, cropCfg) {
   bgR /= borderSamples.length;
   bgG /= borderSamples.length;
   bgB /= borderSamples.length;
+  const bgIsDark = 0.299 * bgR + 0.587 * bgG + 0.114 * bgB < 50;
 
-  // Flood-fill plain wall at 160x160
   const hiBg = new Uint8Array(hiSize * hiSize);
   const queue = [];
   const tryEnqueue = (x, y) => {
@@ -480,12 +478,18 @@ async function buildPortraitGrid(photoPath, cropCfg) {
     const g = hi[idx * 3 + 1];
     const b = hi[idx * 3 + 2];
     const dist = Math.hypot(r - bgR, g - bgG, b - bgB);
-    // Wall is cool grey-green (b/g >= r); skin & warm white shirt are warmer (r >= b)
-    const warmth = r - b;
-    const thresh = y > hiSize * 0.78 ? 22 : 34;
-    if (dist < thresh && warmth < 10) {
-      hiBg[idx] = 1;
-      queue.push([x, y]);
+    if (bgIsDark) {
+      if (dist < 16) {
+        hiBg[idx] = 1;
+        queue.push([x, y]);
+      }
+    } else {
+      const warmth = r - b;
+      const thresh = y > hiSize * 0.78 ? 22 : 34;
+      if (dist < thresh && warmth < 10) {
+        hiBg[idx] = 1;
+        queue.push([x, y]);
+      }
     }
   };
 
@@ -502,7 +506,48 @@ async function buildPortraitGrid(photoPath, cropCfg) {
     tryEnqueue(cx, cy - 1);
   }
 
-  // Downsample 4x4 blocks to 40x40 averaging ONLY foreground pixels (kills edge halo!)
+  // Cyberpunk color mode: preserve vivid dual-tone neon colors on 40x40 rounded squares
+  if (colorMode === 'cyberpunk') {
+    const grid = [];
+    for (let gy = 0; gy < gridSize; gy++) {
+      const row = [];
+      for (let gx = 0; gx < gridSize; gx++) {
+        let fgCount = 0;
+        let rSum = 0,
+          gSum = 0,
+          bSum = 0;
+        for (let dy = 0; dy < 4; dy++) {
+          for (let dx = 0; dx < 4; dx++) {
+            const hIdx = (gy * 4 + dy) * hiSize + (gx * 4 + dx);
+            if (!hiBg[hIdx]) {
+              fgCount++;
+              rSum += hi[hIdx * 3];
+              gSum += hi[hIdx * 3 + 1];
+              bSum += hi[hIdx * 3 + 2];
+            }
+          }
+        }
+        if (fgCount < 7) {
+          row.push(null);
+        } else {
+          // Slight saturation & contrast boost so neon red/cyan trim pops on 40x40 grid
+          let r = rSum / fgCount;
+          let g = gSum / fgCount;
+          let b = bSum / fgCount;
+          const avg = (r + g + b) / 3;
+          const satBoost = 1.22;
+          r = avg + (r - avg) * satBoost;
+          g = avg + (g - avg) * satBoost;
+          b = avg + (b - avg) * satBoost;
+          row.push(rgbToHex(r, g, b));
+        }
+      }
+      grid.push(row);
+    }
+    return grid;
+  }
+
+  // Monochrome 7-shade fallback mode
   const isBg = new Uint8Array(gridSize * gridSize);
   const lums = new Float32Array(gridSize * gridSize);
   const fgLums = [];
@@ -513,9 +558,7 @@ async function buildPortraitGrid(photoPath, cropCfg) {
       let lumSum = 0;
       for (let dy = 0; dy < 4; dy++) {
         for (let dx = 0; dx < 4; dx++) {
-          const hx = gx * 4 + dx;
-          const hy = gy * 4 + dy;
-          const hIdx = hy * hiSize + hx;
+          const hIdx = (gy * 4 + dy) * hiSize + (gx * 4 + dx);
           if (!hiBg[hIdx]) {
             fgCount++;
             lumSum +=
@@ -536,50 +579,6 @@ async function buildPortraitGrid(photoPath, cropCfg) {
     }
   }
 
-  // Remove isolated stray 1-2 pixel speckles in background
-  const cleanedBg = new Uint8Array(isBg);
-  for (let y = 1; y < gridSize - 1; y++) {
-    for (let x = 1; x < gridSize - 1; x++) {
-      const idx = y * gridSize + x;
-      if (!isBg[idx]) {
-        let fgNeighbors = 0;
-        for (let ny = -1; ny <= 1; ny++) {
-          for (let nx = -1; nx <= 1; nx++) {
-            if (nx === 0 && ny === 0) continue;
-            if (!isBg[(y + ny) * gridSize + (x + nx)]) fgNeighbors++;
-          }
-        }
-        if (fgNeighbors <= 1) cleanedBg[idx] = 1;
-      }
-    }
-  }
-
-  // Suppress any residual bright fringe on hair/head silhouette pixels touching background
-  const finalLums = new Float32Array(lums);
-  for (let y = 1; y < gridSize - 1; y++) {
-    for (let x = 1; x < gridSize - 1; x++) {
-      const idx = y * gridSize + x;
-      if (cleanedBg[idx]) continue;
-      const touchesBg =
-        cleanedBg[idx - 1] ||
-        cleanedBg[idx + 1] ||
-        cleanedBg[idx - gridSize] ||
-        cleanedBg[idx + gridSize];
-      if (touchesBg && y < gridSize * 0.78) {
-        let minInterior = finalLums[idx];
-        for (let ny = -1; ny <= 1; ny++) {
-          for (let nx = -1; nx <= 1; nx++) {
-            const nIdx = (y + ny) * gridSize + (x + nx);
-            if (!cleanedBg[nIdx] && lums[nIdx] < minInterior) {
-              minInterior = lums[nIdx];
-            }
-          }
-        }
-        finalLums[idx] = minInterior * 0.75;
-      }
-    }
-  }
-
   fgLums.sort((a, b) => a - b);
   const pLow = fgLums[Math.floor(fgLums.length * 0.05)] ?? 22;
   const pHigh = fgLums[Math.floor(fgLums.length * 0.985)] ?? 235;
@@ -590,11 +589,10 @@ async function buildPortraitGrid(photoPath, cropCfg) {
     const row = [];
     for (let x = 0; x < gridSize; x++) {
       const idx = y * gridSize + x;
-      if (cleanedBg[idx]) {
+      if (isBg[idx]) {
         row.push(-1);
       } else {
-        const linear = Math.max(0, Math.min(1, (finalLums[idx] - pLow) / span));
-        // Gentle S-curve contrast so eyes, glasses, and skin tones read clearly
+        const linear = Math.max(0, Math.min(1, (lums[idx] - pLow) / span));
         const curved = Math.pow(linear, 1.08);
         row.push(Math.min(6, Math.floor(curved * 7)));
       }
@@ -752,16 +750,18 @@ async function renderHeaderCard(config, portraitGrid, mode, palette) {
   const portraitRects = [];
   for (let r = 0; r < 40; r++) {
     for (let c = 0; c < 40; c++) {
-      const lumIdx = portraitGrid[r][c];
+      const cellVal = portraitGrid[r][c];
       const x = (pX + c * pCell).toFixed(1);
       const y = (pY + r * pCell).toFixed(1);
-      if (lumIdx === -1) {
+      if (cellVal === -1 || cellVal === null) {
         portraitRects.push(
           `<rect x="${x}" y="${y}" width="${pSize}" height="${pSize}" rx="1.6" fill="${emptyColor}"/>`
         );
       } else {
-        const shadeIdx = useDarkMap ? lumIdx : 6 - lumIdx;
-        const fill = shades7[shadeIdx];
+        const fill =
+          typeof cellVal === 'string'
+            ? cellVal
+            : shades7[useDarkMap ? cellVal : 6 - cellVal];
         const delay = ((r * 0.026) + (c * 0.008)).toFixed(2);
         portraitRects.push(
           `<rect class="px" x="${x}" y="${y}" width="${pSize}" height="${pSize}" rx="1.6" fill="${fill}" style="animation-delay:${delay}s"/>`
@@ -1915,7 +1915,11 @@ async function main() {
     console.log('No profile/data/github.json found — rendering with sample data.');
   }
 
-  const portraitGrid = await buildPortraitGrid(config.photo, config.photoCrop);
+  const portraitGrid = await buildPortraitGrid(
+    config.photo,
+    config.photoCrop,
+    config.portraitColorMode || 'mono'
+  );
   await fs.mkdir(CARDS_DIR, { recursive: true });
 
   const modes = ['light', 'dark'];

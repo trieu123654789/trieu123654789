@@ -3,11 +3,12 @@
   "shortName": "TRIEU",
   "role": "Full-stack & VR developer building interactive web apps and games",
   "location": "Ho Chi Minh City, Vietnam",
-  "photo": "profile/avatar.jpg",
+  "photo": "profile/avatar-cyberpunk.jpg",
+  "portraitColorMode": "cyberpunk",
   "photoCrop": {
-    "centerX": 0.545,
-    "centerY": 0.33,
-    "size": 0.35
+    "centerX": 0.5,
+    "centerY": 0.48,
+    "size": 0.92
   },
   "about": [
     {
